@@ -1,6 +1,7 @@
 @font-face {
 	font-family: "Qoz";
 	src: url("Qoz-ascii-Regular.otf") format("opentype");
+	line-gap-override: 0%;
 }
 :root {
 	--bg-luma: 0.75;
