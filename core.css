@@ -268,7 +268,7 @@
 		content: "";
 		display: block;
 		border-color: oklch(var(--mark-luma) var(--mark-chroma) 30);
-		border-shape: polygon(0 100%, 100% 100%, .2em 100%, .2em calc(100% + .1em));
+		border-shape: polygon(.1em 100%, 100% 100%, .3em 100%, .3em calc(100% + .1em));
 		border-style: solid;
 		border-width: .10em;
 	}
@@ -280,7 +280,7 @@
 		content: "";
 		display: block;
 		border-color: oklch(var(--mark-luma) var(--mark-chroma) 210);
-		border-shape: polygon(100% 100%, 0 100%, calc(100% - .2em) 100%, calc(100% - .2em) calc(100% + .1em));
+		border-shape: polygon(calc(100% - .1em) 100%, 0 100%, calc(100% - .3em) 100%, calc(100% - .3em) calc(100% + .1em));
 		border-style: solid;
 		border-width: .10em;
 	}
