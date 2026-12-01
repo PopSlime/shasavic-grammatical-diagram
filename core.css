@@ -78,6 +78,17 @@
 	overflow: hidden;
 	border-style: solid;
 	border-width: .15em;
+	& .officicle {
+		border: none;
+		& > .officicle-child-wrapper:not(.suffix-wrapper) {
+			margin: 0;
+			border: none;
+			& > span {
+				margin: 0;
+				border-width: .10em;
+			}
+		}
+	}
 	&.cordical {
 		background-color: var(--cordial-color);
 		border-color: var(--outline-color);
