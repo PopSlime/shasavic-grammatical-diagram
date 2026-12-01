@@ -188,12 +188,10 @@
 	&.suffix-wrapper {
 		margin-inline-start: -1.25em;
 		border-inline-start: none;
-		padding-inline-start: 1.5em;
 		& > .suffix {
 			display: flex;
 			align-items: center;
 			mask: repeating-conic-gradient(#000 0 5deg, transparent 5deg 10deg), linear-gradient(#000 0 0) content-box;
-			margin-inline-start: -1.5em;
 			border-inline-start: none;
 			padding-inline-start: 1.5em;
 		}
