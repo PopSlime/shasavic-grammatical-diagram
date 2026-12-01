@@ -1,0 +1,287 @@
+@font-face {
+	font-family: "Qoz";
+	src: url("Qoz-ascii-Regular.otf") format("opentype");
+}
+:root {
+	--bg-luma: 0.75;
+	--bg-chroma: 0.15;
+	--mark-luma: 0.5;
+	--mark-chroma: 0.25;
+	--outline-luma: 0.5;
+	--outline-chroma: 0.15;
+	--casuant-hue: 0;
+	--casuant-color: oklch(var(--bg-luma) var(--bg-chroma) var(--casuant-hue));
+	--casuant-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--casuant-hue));
+	--cordant-hue: 240;
+	--cordant-color: oklch(var(--bg-luma) var(--bg-chroma) var(--cordant-hue));
+	--cordant-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--cordant-hue));
+	--modificant-hue: 135;
+	--modificant-color: oklch(var(--bg-luma) var(--bg-chroma) var(--modificant-hue));
+	--modificant-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--modificant-hue));
+	--cordial-color: var(--cordant-color);
+	--cordial-outline-color: var(--cordant-outline-color);
+	--concasuant-color: var(--modificant-color);
+	--concasuant-outline-color: var(--modificant-outline-color);
+	--concasuant-shape: polygon(
+		round .4em,
+		0 50%,
+		.50em 0,
+		calc(100% - .50em) 0,
+		100% 50%,
+		calc(100% - .50em) 100%,
+		.50em 100%
+	);
+	--concasuant-right-shape: polygon(
+		round .4em,
+		0 0,
+		calc(100% - .50em) 0,
+		100% 50%,
+		calc(100% - .50em) 100%,
+		0 100%
+	);
+	--commollary-hue: 60;
+	--commollary-color: oklch(var(--bg-luma) var(--bg-chroma) var(--commollary-hue));
+	--commollary-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--commollary-hue));
+	--commollary-shape: polygon(
+		round .10em,
+		0 calc(50% - .30em),
+		.40em calc(50% - .30em),
+		.40em 0,
+		calc(100% - .40em) 0,
+		calc(100% - .40em) calc(50% - .30em),
+		100% calc(50% - .30em),
+		100% calc(50% + .30em),
+		calc(100% - .40em) calc(50% + .30em),
+		calc(100% - .40em) 100%,
+		.40em 100%,
+		.40em calc(50% + .30em),
+		0 calc(50% + .30em)
+	);
+	--consarcinal-hue: 315;
+	--consarcinal-color: oklch(var(--bg-luma) var(--bg-chroma) var(--consarcinal-hue));
+	--consarcinal-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--consarcinal-hue));
+	--consarcinal-shape: shape(
+		from 0 0,
+		line to 100% 0,
+		curve to 100% 100% with calc(100% - .75em) 50%,
+		line to 0 100%,
+		curve to 0 0 with .75em 50%,
+		close
+	);
+	--inter-cofix-hue: 30;
+	--inter-cofix-color: oklch(var(--bg-luma) var(--bg-chroma) var(--inter-cofix-hue));
+	--outline-color: white;
+}
+.officicle {
+	display: inline-flex;
+	overflow: hidden;
+	border-style: solid;
+	border-width: .15em;
+	&.cordical {
+		background-color: var(--cordial-color);
+		border-color: var(--outline-color);
+		border-radius: 999em;
+		& > .officicle-child-wrapper {
+			border-color: var(--cordial-color);
+			border-radius: 999em;
+			border-start-start-radius: 0;
+			border-end-start-radius: 0;
+			& > span {
+				border-color: var(--cordial-outline-color);
+				border-radius: 999em;
+			}
+			& > .suffix {
+				background: linear-gradient(to right, transparent 1.5em, var(--cordial-color) 1.5em);
+				border-start-start-radius: 0;
+				border-end-start-radius: 0;
+			}
+		}
+	}
+	&.concasuant {
+		background-color: var(--concasuant-color);
+		border-color: var(--outline-color);
+		border-shape: var(--concasuant-shape);
+		& > .officicle-child-wrapper {
+			border-color: var(--concasuant-color);
+			border-shape: var(--concasuant-shape);
+			border-start-start-radius: 0;
+			border-end-start-radius: 0;
+			& > span {
+				border-color: var(--concasuant-outline-color);
+				border-shape: var(--concasuant-shape);
+			}
+			&.suffix-wrapper {
+				border-shape: var(--concasuant-right-shape);
+				mask: linear-gradient(to right, transparent .5em, #000 .5em);
+				& > .suffix {
+					border-shape: var(--concasuant-right-shape);
+					background: linear-gradient(to right, transparent 1.5em, var(--concasuant-color) 1.5em);
+				}
+			}
+		}
+	}
+	&.commollary {
+		background-color: var(--commollary-color);
+		border-color: var(--outline-color);
+		border-shape: var(--commollary-shape);
+		& > .officicle-child-wrapper {
+			border-color: var(--commollary-color);
+			border-shape: var(--commollary-shape);
+			border-start-start-radius: 0;
+			border-end-start-radius: 0;
+			& > span {
+				border-color: var(--commollary-outline-color);
+				border-shape: var(--commollary-shape);
+			}
+			&.suffix-wrapper {
+				border-shape: var(--commollary-right-shape);
+				mask: linear-gradient(to right, transparent .5em, #000 .5em);
+				& > .suffix {
+					border-shape: var(--commollary-right-shape);
+					background: linear-gradient(to right, transparent 1.5em, var(--commollary-color) 1.5em);
+				}
+			}
+		}
+	}
+	&.consarcinal {
+		background-color: var(--consarcinal-color);
+		border-color: var(--outline-color);
+		border-shape: var(--consarcinal-shape);
+		& > .officicle-child-wrapper {
+			border-color: var(--consarcinal-color);
+			border-shape: var(--consarcinal-shape);
+			border-start-start-radius: 0;
+			border-end-start-radius: 0;
+			& > span {
+				border-color: var(--consarcinal-outline-color);
+				border-shape: var(--consarcinal-shape);
+			}
+			&.suffix-wrapper {
+				border-shape: var(--consarcinal-right-shape);
+				mask: linear-gradient(to right, transparent .5em, #000 .5em);
+				& > .suffix {
+					border-shape: var(--consarcinal-right-shape);
+					background: linear-gradient(to right, transparent 1.5em, var(--consarcinal-color) 1.5em);
+				}
+			}
+		}
+	}
+}
+.officicle-child-wrapper {
+	display: inline-flex;
+	overflow: hidden;
+	margin: -.15em;
+	border-style: solid;
+	border-width: .15em;
+	&.suffix-wrapper {
+		margin-inline-start: -1.25em;
+		border-inline-start: none;
+		padding-inline-start: 1.5em;
+		& > .suffix {
+			display: flex;
+			align-items: center;
+			mask: repeating-conic-gradient(#000 0 5deg, transparent 5deg 10deg), linear-gradient(#000 0 0) content-box;
+			margin-inline-start: -1.5em;
+			border-inline-start: none;
+			padding-inline-start: 1.5em;
+		}
+	}
+	& > span {
+		margin: -.15em;
+		border-style: solid;
+		border-width: .25em;
+		padding-block: .20em;
+		padding-inline: .50em;
+	}
+}
+.inter-cofix {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	overflow: hidden;
+	background-color: var(--inter-cofix-color);
+	border-color: var(--outline-color);
+	border-radius: 999em;
+	border-style: solid;
+	border-width: .15em;
+	padding: .20em;
+	aspect-ratio: 1;
+	min-inline-size: 2em;
+}
+.base {
+	display: inline-block;
+	margin-inline: .25em;
+	border-color: var(--outline-color);
+	border-radius: .25em;
+	border-style: solid;
+	border-width: .05em;
+	padding-block: .20em;
+	padding-inline: .25em;
+	&:first-child {
+		margin-inline-start: 0;
+	}
+	&:last-child {
+		margin-inline-end: 0;
+	}
+	&.casuant {
+		background-color: var(--casuant-color);
+		& > .base-inner > .axis::after {
+			content: "*";
+			font-family: Qoz;
+		}
+	}
+	&.cordant {
+		background-color: var(--cordant-color);
+		& > .base-inner > .axis::after {
+			content: "#";
+			font-family: Qoz;
+		}
+	}
+	&.modificant {
+		background-color: var(--modificant-color);
+		& > .base-inner > .axis::after {
+			content: "+";
+			font-family: Qoz;
+		}
+	}
+}
+.cofixed > .base-inner {
+	display: inline-block;
+	margin-block-end: -.10em;
+	border-color: var(--outline-color);
+	border-block-end-style: dashed;
+	border-block-end-width: .10em;
+}
+.axis-inner {
+	display: inline-block;
+	margin-block-end: -.10em;
+	border-block-end-style: solid;
+	border-block-end-width: .10em;
+	& > .base {
+		margin-block: .10em;
+	}
+}
+.backward-modification-inner {
+	display: inline-block;
+	margin-block-start: .20em;
+	&::after {
+		content: "";
+		display: block;
+		border-color: oklch(var(--mark-luma) var(--mark-chroma) 30);
+		border-shape: polygon(0 100%, 100% 100%, .2em 100%, .2em calc(100% + .1em));
+		border-style: solid;
+		border-width: .10em;
+	}
+}
+.forward-modification-inner {
+	display: inline-block;
+	margin-block-start: .20em;
+	&::after {
+		content: "";
+		display: block;
+		border-color: oklch(var(--mark-luma) var(--mark-chroma) 210);
+		border-shape: polygon(100% 100%, 0 100%, calc(100% - .2em) 100%, calc(100% - .2em) calc(100% + .1em));
+		border-style: solid;
+		border-width: .10em;
+	}
+}

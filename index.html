@@ -1,0 +1,170 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+	<title>文法図実験</title>
+	<meta name="color-scheme" content="dark" />
+	<link rel="stylesheet" href="core.css" />
+	<style>
+		li {
+			margin-block: .5em;
+		}
+	</style>
+</head>
+<body>
+	<h1>文法図実験</h1>
+	<p>このページでは実験的なWeb機能を使って能符の境界線の形状を定義していますので、一部のブラウザーで動作しないかもしれません。</p>
+	<p>対応済のブラウザー：Chrome/Edge 147+、Opera 131+。未対応のブラウザー：Firefox、Safari。</p>
+	<hr />
+	<p>矢印は未対応です。</p>
+	<p>ソースコード：<a href="https://github.com/PopSlime/shasavic-grammatical-diagram">https://github.com/PopSlime/shasavic-grammatical-diagram</a></p>
+	<hr />
+	<ul>
+		<li>
+			格体:
+			<span class="casuant base">
+				<span class="axis">私</span>
+			</span>
+		</li>
+		<li>
+			実心→心子:
+			<span class="cordical officicle">
+				<span>
+					<span class="cordant base">
+						<span class="axis"><span>わかr</span></span>
+					</span><span>-u</span>
+				</span>
+			</span>
+		</li>
+		<li>
+			飾定→連格:
+			<span class="concasuant officicle">
+				<span>
+					<span class="modificant base">
+						<span class="axis"><span>かわい</span></span>
+					</span><span>-i</span>
+				</span>
+			</span>
+		</li>
+		<li>
+			連包:
+			<span class="consarcinal officicle">
+				<span>そして<span class="cordical officicle"><span>…</span></span></span>
+			</span>
+		</li>
+		<li>
+			副合辞:
+			<span class="inter-cofix" lang="en">と</span>
+		</li>
+	</ul>
+	<hr />
+	<ul>
+		<li>
+			補助結合:
+			<span class="commollary officicle">
+				<span>
+					<span class="cordant base">
+						<span class="axis">見</span>
+					</span><span>-て</span>
+				</span>
+			</span>
+			≈
+			<span class="cordical officicle">
+				<span>
+					<span class="cordant base">
+						<span class="axis">くれ</span>
+					</span><span>-[r]u</span>
+				</span>
+			</span>
+		</li>
+		<li>
+			非転能:
+			<span class="cordical officicle">
+				<span>
+					<span class="cordant base">
+						<span class="axis">わかr</span>
+					</span>-u
+				</span><span class="suffix">.よ</span>
+			</span>
+		</li>
+		<li>
+			非転質:
+			<span class="cofixed modificant base" lang="en">
+				<span class="axis">small</span>-er
+			</span>
+		</li>
+		<li>
+			順行修飾:
+			<span class="commollary officicle" lang="en">
+				<span>
+					<span class="cofixed casuant base">
+						the--<span class="axis">door</span>-s
+					</span><span class="forward-modification">:◎</span>
+				</span>
+			</span>
+		</li>
+		<li>
+			逆行修飾:
+			<span class="commollary officicle" lang="en">
+				<span>
+					<span class="modificant base" lang="en">
+						<span class="axis">
+							<span class="cordant base">
+								<span class="axis">close</span>
+							</span><span>-ed</span>
+						</span>
+					</span><span class="backward-modification">-◎</span>
+				</span>
+			</span>
+		</li>
+	</ul>
+	<hr />
+	<ul>
+		<li>
+			<span class="concasuant officicle" lang="qsf-Latn">
+				<span>
+					<span class="commollary officicle">
+						<span>
+							<span class="casuant base">
+								<span class="axis">
+									<span class="cofixed cordant base">
+										<span class="axis">pac</span><span>-r</span>
+									</span><span>.ella</span>
+								</span>
+							</span><span>:∅</span>
+						</span>
+					</span><span>.då</span>
+				</span><span class="suffix backward-modification">.scy</span>
+			</span>
+		</li>
+	</ul>
+	<script>
+		function wrap(className) {
+			const innerClassName = className + "-inner";
+			document.querySelectorAll("." + className).forEach(e => {
+				const inner = document.createElement("span");
+				inner.classList.add(innerClassName);
+				while (e.childNodes.length > 0) {
+					inner.appendChild(e.firstChild);
+				}
+				e.appendChild(inner);
+			});
+		}
+		wrap("axis");
+		wrap("base");
+		wrap("backward-modification");
+		wrap("forward-modification");
+		function wrapChildren(className) {
+			const wrapperClassName = className + "-child-wrapper";
+			document.querySelectorAll("." + className + " > *").forEach(e => {
+				const wrapper = document.createElement("span");
+				wrapper.classList.add(wrapperClassName);
+				e.classList.forEach(c => wrapper.classList.add(c + "-wrapper"));
+				e.replaceWith(wrapper);
+				wrapper.appendChild(e);
+			});
+		}
+		wrapChildren("officicle", "suffix");
+	</script>
+</body>
+</html>
