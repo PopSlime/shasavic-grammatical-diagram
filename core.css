@@ -205,7 +205,7 @@
 		& > .suffix {
 			display: flex;
 			align-items: center;
-			mask: repeating-conic-gradient(#000 0 5deg, transparent 5deg 10deg), linear-gradient(#000 0 0) content-box;
+			mask: repeating-conic-gradient(#000 -2.5deg 2.5deg, transparent 2.5deg 7.5deg), linear-gradient(#000 0 0) content-box;
 			border-inline-start: none;
 			padding-inline-start: 1.5em;
 		}
