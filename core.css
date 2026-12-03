@@ -249,23 +249,38 @@
 	}
 	&.casuant {
 		background-color: var(--casuant-color);
-		& > .base-inner > .axis::after {
-			content: "*";
-			font-family: Qoz;
+		& > .base-inner {
+			&, & > .axis > .axis-inner {
+				border-block-end-color: var(--casuant-outline-color);
+			}
+			& > .axis::after {
+				content: "*";
+				font-family: Qoz;
+			}
 		}
 	}
 	&.cordant {
 		background-color: var(--cordant-color);
-		& > .base-inner > .axis::after {
-			content: "#";
-			font-family: Qoz;
+		& > .base-inner {
+			&, & > .axis > .axis-inner {
+				border-block-end-color: var(--cordant-outline-color);
+			}
+			& > .axis::after {
+				content: "#";
+				font-family: Qoz;
+			}
 		}
 	}
 	&.modificant {
 		background-color: var(--modificant-color);
-		& > .base-inner > .axis::after {
-			content: "+";
-			font-family: Qoz;
+		& > .base-inner {
+			&, & > .axis > .axis-inner {
+				border-block-end-color: var(--modificant-outline-color);
+			}
+			& > .axis::after {
+				content: "+";
+				font-family: Qoz;
+			}
 		}
 	}
 	&.defixing-start {
