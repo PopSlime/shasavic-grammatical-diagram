@@ -9,6 +9,14 @@
 		li {
 			padding-block: 1em;
 		}
+		.flow-diagram-container {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			row-gap: 1em;
+			column-gap: .5em;
+			margin: 2em;
+		}
 	</style>
 	<script src="modline.js"></script>
 </head>
@@ -183,24 +191,91 @@
 				</span>
 			</span>.
 		</li>
-		<li lang="qsf-Latn">
-			<span class="concasuant officicle">
-				<span>
-					<span class="commollary officicle">
-						<span>
-							<span class="casuant base">
-								<span class="axis">
-									<span class="cofixed cordant base">
-										<span class="axis">pac</span><span>-r</span>
-									</span><span>.ella</span>
-								</span>
-							</span><span>:∅</span>
-						</span>
-					</span><span>.då</span>
-				</span><span class="suffix backward-modification">.scy</span>
-			</span>
-		</li>
 	</ul>
+	<hr />
+	<div class="flow-diagram-container" lang="qsf-Latn">
+		<span class="cordical officicle">
+			<span>
+				<span class="cordant base">
+					<span class="axis" id="ex-d1-a1">pract</span>
+				</span><span>-ypt</span>
+			</span><span class="suffix">.strå</span><span class="suffix">.wui</span>
+		</span>
+		<span class="commollary officicle" data-modifies="ex-d1-a1">
+			<span>
+				<span class="casuant base">
+					<span class="axis" id="ex-d1-a2">yo</span>
+				</span><span>:raf</span>
+			</span>
+		</span>
+		<span class="concasuant officicle" data-modifies="ex-d1-a2">
+			<span>
+				<span class="commollary officicle">
+					<span>
+						<span class="casuant base">
+							<span class="axis">
+								<span class="cofixed cordant base">
+									<span class="axis" id="ex-d1-a3">pac</span><span>-r</span>
+								</span><span>.ella</span>
+							</span>
+						</span><span>:∅</span>
+					</span>
+				</span><span>.då</span>
+			</span><span class="suffix backward-modification">.scy</span>
+		</span>
+		<span class="commollary officicle" data-modifies="ex-d1-a3">
+			<span>
+				<span class="casuant base">
+					<span class="axis">cystata</span>
+				</span><span>:∅</span>
+			</span>
+		</span>.
+	</div>
+	<div class="flow-diagram-container" lang="qsf-Latn">
+		<span class="commollary officicle" data-modifies="ex-d2-a1">
+			<span>
+				<span class="commollary officicle">
+					<span>
+						<span class="casuant base">
+							<span class="axis">mysná</span>
+						</span><span>:am</span>
+					</span>
+				</span><span class="forward-modification">..nu</span>
+			</span>
+		</span>
+		<span class="cordical officicle">
+			<span>
+				<span class="cordant base">
+					<span class="axis" id="ex-d2-a1">sny</span>
+				</span><span>-∅</span>
+			</span>
+		</span>
+		<span class="commollary officicle" data-modifies="ex-d2-a1">
+			<span>
+				<span class="casuant base">
+					<span class="axis" id="ex-d2-a2">yuct</span>
+				</span><span>:∅</span>
+			</span>
+		</span>,
+		<span class="concasuant officicle" data-modifies="ex-d2-a2">
+			<span>
+				<span class="cordical officicle">
+					<span>
+						<span class="cordant base">
+							<span class="axis" id="ex-d2-a3">fsy</span>
+						</span><span>-∅</span>
+					</span><span class="suffix">.språ</span><span class="suffix">.na</span>
+				</span><span>.då</span>
+			</span><span class="suffix">-ruim</span><span class="suffix backward-modification">.scy</span>
+		</span>
+		<span class="commollary officicle" data-modifies="ex-d2-a3">
+			<span>
+				<span class="casuant base">
+					<span class="axis" id="ex-d2-a2">viart</span>
+				</span><span>:∅</span>
+			</span>
+		</span>.
+	</div>
 	<svg style="position: absolute; width: 0; height: 0; inset: 0;">
 		<defs>
 			<marker id="marker-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
