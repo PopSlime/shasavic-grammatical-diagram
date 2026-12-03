@@ -7,9 +7,10 @@
 	<link rel="stylesheet" href="core.css" />
 	<style>
 		li {
-			margin-block: .5em;
+			padding-block: 1em;
 		}
 	</style>
+	<script src="modline.js"></script>
 </head>
 <body>
 	<h1>文法図実験</h1>
@@ -61,30 +62,30 @@
 	<ul>
 		<li>
 			離辞:
-			<span class="defixing-start commollary officicle">
+			<span class="defixing-start commollary officicle" data-defixing-through="ex-b2-c1">
 				<span>
 					<span>in::</span>
 				</span>
 			</span>
-			<span class="defixing-start cofixed casuant base">a--</span>
-			<span class="concasuant officicle">
+			<span class="defixing-start cofixed casuant base" data-defixing-through="ex-b2-b1">a--</span>
+			<span class="concasuant officicle" data-modifies="ex-b2-a1">
 				<span>
 					<span class="modificant base">
 						<span class="axis">big</span>
 					</span><span>-◎</span>
 				</span>
 			</span>
-			<span class="defixing-end commollary officicle">
+			<span class="defixing-end commollary officicle" id="ex-b2-c1">
 				<span>
-					<span class="defixing-end cofixed casuant base">
-						<span class="axis">house</span>
+					<span class="defixing-end cofixed casuant base" id="ex-b2-b1">
+						<span class="axis" id="ex-b2-a1">house</span>
 					</span>
 				</span>
 			</span>
 		</li>
 		<li>
 			補助結合:
-			<span class="commollary officicle">
+			<span class="commollary officicle" data-modifies="ex-b5-a1">
 				<span>
 					<span class="cordant base">
 						<span class="axis">見</span>
@@ -95,9 +96,22 @@
 			<span class="cordical officicle">
 				<span>
 					<span class="cordant base">
-						<span class="axis">くれ</span>
+						<span class="axis" id="ex-b5-a1">くれ</span>
 					</span><span>-[r]u</span>
 				</span>
+			</span>
+		</li>
+		<li>
+			疑似副辞:
+			<span class="concasuant officicle" data-modifies="ex-b6-a1">
+				<span>
+					<span class="modificant base">
+						<span class="axis">あらゆる</span>
+					</span><span>-◎</span>
+				</span>
+			</span>
+			<span class="casuant base">
+				<span class="axis" id="ex-b6-a1">方法</span>
 			</span>
 		</li>
 		<li>
@@ -143,8 +157,35 @@
 	</ul>
 	<hr />
 	<ul>
-		<li>
-			<span class="concasuant officicle" lang="qsf-Latn">
+		<li lang="en">
+			<span class="commollary officicle" data-modifies="ex-c1-a1">
+				<span>
+					<span class="cofixed casuant base">
+						the--<span class="axis">door</span>-s
+					</span><span class="forward-modification">:◎</span>
+				</span>
+			</span>
+			<span class="cordical officicle">
+				<span>
+					<span class="cordant base">
+						<span class="axis" id="ex-c1-a1">stay</span>
+					</span><span>-◎</span>
+				</span>
+			</span>
+			<span class="commollary officicle" data-modifies="ex-c1-a1">
+				<span>
+					<span class="modificant base" lang="en">
+						<span class="axis">
+							<span class="cordant base">
+								<span class="axis">close</span>
+							</span><span>-ed</span>
+						</span>
+					</span><span class="backward-modification">-◎</span>
+				</span>
+			</span>.
+		</li>
+		<li lang="qsf-Latn">
+			<span class="concasuant officicle">
 				<span>
 					<span class="commollary officicle">
 						<span>
@@ -161,6 +202,13 @@
 			</span>
 		</li>
 	</ul>
+	<svg style="position: absolute; width: 0; height: 0; inset: 0;">
+		<defs>
+			<marker id="marker-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+				<path d="M 0,0 Q 5,3 10,5 Q 5,7 0,10 Q 2,5 0,0 z" />
+			</marker>
+		</defs>
+	</svg>
 	<script>
 		function wrap(className) {
 			const innerClassName = className + "-inner";
@@ -188,6 +236,16 @@
 			});
 		}
 		wrapChildren("officicle", "suffix");
+	</script>
+	<script>
+		function redrawAllLines() {
+			Modline.reset();
+			Modline.prepareDrawAllOfType("data-modifies", Modline.LineTypes.Modifying);
+			Modline.prepareDrawAllOfType("data-defixing-through", Modline.LineTypes.Defixing);
+			Modline.drawAll();
+		}
+		redrawAllLines();
+		window.onresize = redrawAllLines;
 	</script>
 </body>
 </html>

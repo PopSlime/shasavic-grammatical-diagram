@@ -334,3 +334,14 @@
 		border-width: .10em;
 	}
 }
+svg.modline {
+	overflow: visible;
+	& path {
+		fill: none;
+		stroke: var(--outline-color);
+		stroke-width: .10em;
+	}
+}
+#marker-arrow {
+	fill: var(--outline-color);
+}
