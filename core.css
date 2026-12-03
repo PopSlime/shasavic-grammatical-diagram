@@ -179,14 +179,14 @@
 		}
 	}
 	&.defixing-start {
-		mask: linear-gradient(to left, transparent .75em, #000 .75em);
+		clip-path: polygon(0 0, calc(100% - .75em) 0, calc(100% - .75em) 100%, 0 100%);
 		margin-inline-end: -.75em;
 		& > .officicle-child-wrapper > span {
 			padding-inline-end: .75em;
 		}
 	}
 	&.defixing-end {
-		mask: linear-gradient(to right, transparent .75em, #000 .75em);
+		clip-path: polygon(.75em 0, 100% 0, 100% 100%, .75em 100%);
 		margin-inline-start: -.75em;
 		& > .officicle-child-wrapper > span {
 			padding-inline-start: .75em;
