@@ -284,6 +284,9 @@
 		</defs>
 	</svg>
 	<script>
+		/**
+		 * @param {string} className
+		 */
 		function wrap(className) {
 			const innerClassName = className + "-inner";
 			document.querySelectorAll("." + className).forEach(e => {
@@ -299,6 +302,9 @@
 		wrap("base");
 		wrap("backward-modification");
 		wrap("forward-modification");
+		/**
+		 * @param {string} className
+		 */
 		function wrapChildren(className) {
 			const wrapperClassName = className + "-child-wrapper";
 			document.querySelectorAll("." + className + " > *").forEach(e => {
