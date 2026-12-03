@@ -211,6 +211,8 @@
 		}
 	}
 	& > span {
+		display: flex;
+		align-items: center;
 		margin: -.15em;
 		border-style: solid;
 		border-width: .25em;
