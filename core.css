@@ -336,6 +336,7 @@
 }
 svg.modline {
 	overflow: visible;
+	pointer-events: none;
 	& path {
 		fill: none;
 		stroke: var(--outline-color);
