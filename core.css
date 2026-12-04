@@ -58,6 +58,17 @@
 		.40em calc(50% + .30em),
 		0 calc(50% + .30em)
 	);
+	--commollary-right-shape: polygon(
+		round .10em,
+		0 0,
+		calc(100% - .40em) 0,
+		calc(100% - .40em) calc(50% - .30em),
+		100% calc(50% - .30em),
+		100% calc(50% + .30em),
+		calc(100% - .40em) calc(50% + .30em),
+		calc(100% - .40em) 100%,
+		0 100%
+	);
 	--consarcinal-hue: 315;
 	--consarcinal-color: oklch(var(--bg-luma) var(--bg-chroma) var(--consarcinal-hue));
 	--consarcinal-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--consarcinal-hue));
