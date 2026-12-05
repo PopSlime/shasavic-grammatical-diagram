@@ -101,6 +101,14 @@ function getGroupNode(node) {
 }
 
 /**
+ * @param {number} v
+ * @param {NodeSideData} nodeSideGroupData
+ */
+function getPerc(v, nodeSideGroupData) {
+	return (v - nodeSideGroupData.min) / (nodeSideGroupData.max - nodeSideGroupData.min);
+}
+
+/**
  * @param {Vec2[]} points
  */
 function makeRoundedCornerPathData(points) {
@@ -139,7 +147,7 @@ function setSvgBbox(svg, bbox) {
 }
 
 /**
- * @typedef {{ src: Element, dst: Element, lineType: LineType }} LineRequest
+ * @typedef {{ src: Element, dst: Element, srcSide: Side, dstSide: Side, srcAnchor: Vec2, dstAnchor: Vec2, lineType: LineType }} LineRequest
  * @type {LineRequest[]}
  */
 const requests = [];
@@ -179,7 +187,7 @@ function drawAll() {
 	const allNodeData = new Map();
 	/**
 	 * @typedef {{ flow: Flow, req: LineRequest, nodeSideData: NodeSideData }} NodeLineData
-	 * @typedef {{ min: number, max: number, lines: NodeLineData[] }} NodeSideData
+	 * @typedef {{ min: number, max: number, cross: number, side: Side, lines: NodeLineData[] }} NodeSideData
 	 * @type {Map<NodeSide, NodeSideData> & { getOrInsertComputed: (key: NodeSide, callback: (key: NodeSide) => NodeSideData) => NodeSideData }}
 	 */
 	const allNodeSideData = new Map();
@@ -217,52 +225,79 @@ function drawAll() {
 			return {
 				min: bbox.x,
 				max: bbox.x + bbox.width,
+				cross: getAnchor(bbox, side.side, 0.5)[1],
+				side: side.side,
 				lines: [],
 			};
 		});
 	}
 	/**
 	 * @param {LineRequest} req
-	 * @param {Element} node
-	 * @param {Side} side
+	 * @param {NodeData} nodeData
+	 * @param {NodeData} oppositeNodeData
+	 * @param {Side[]} sides
 	 * @param {Flow} flow
 	 */
-	function collectNode(req, node, side, flow) {
-		const nodeData = getOrCreateNodeData(node);
+	function collectNode(req, nodeData, oppositeNodeData, sides, flow) {
+		let side = null;
+		let nodeSideData = null;
+		let dist = Number.POSITIVE_INFINITY;
+		for (let i = 0; i < sides.length; i++) {
+			const candidateSide = sides[i];
+			const candidateNodeSideData = getOrCreateNodeSideData(allNodeSideData, nodeData[candidateSide]);
+			const candidateDist = Math.abs(oppositeNodeData.center[1] - candidateNodeSideData.cross);
+			
+			if (candidateDist < dist) {
+				side = candidateSide;
+				nodeSideData = candidateNodeSideData;
+				dist = candidateDist;
+			}
+			if (dist < 32) {
+				break;
+			}
+		}
 
-		const nodeSideData = getOrCreateNodeSideData(allNodeSideData, nodeData[side]);
 		const nodeLineData = { flow: flow, req, nodeSideData };
 		nodeSideData.lines.push(nodeLineData);
 
 		const nodeGroupData = getOrCreateNodeData(nodeData.groupNode);
 		const nodeSideGroupData = getOrCreateNodeSideData(allNodeSideGroupData, nodeGroupData[side]);
 		nodeSideGroupData.lines.push(nodeLineData);
+
+		req[flow + "Side"] = side;
 	}
 	for (let i = 0; i < requests.length; i++) {
 		const req = requests[i];
-		const side = req.lineType.sides[0]; // TODO
-		collectNode(req, req.src, side, Flow.Src);
-		collectNode(req, req.dst, side, Flow.Dst);
+		const srcNodeData = getOrCreateNodeData(req.src);
+		const dstNodeData = getOrCreateNodeData(req.dst);
+		collectNode(req, srcNodeData, dstNodeData, req.lineType.srcSides, Flow.Src);
+		collectNode(req, dstNodeData, srcNodeData, req.lineType.dstSides, Flow.Dst);
 	}
 
 	/**
 	 * @param {NodeLineData} line
 	 */
-	function calculateSignedDistance(line) {
+	function computeNodeLineCompareKey(line) {
 		const thisNodeCenter = allNodeData.get(line.req[line.flow]).center;
 		const oppositeNodeCenter = allNodeData.get(line.req[opposite(line.flow)]).center;
-		return oppositeNodeCenter[0] - thisNodeCenter[0];
+		const signedDist = oppositeNodeCenter[0] - thisNodeCenter[0];
+		const isSameSide = line.req.srcSide == line.req.dstSide;
+		const clusterIndex = (signedDist < 0 ? 1 : 2) ^ (isSameSide ? 0 : 3);
+		return { clusterIndex, signedDist, isSameSide };
 	}
 	// Arrange requests per node side group
 	for (const [nodeSideGroup, nodeSideGroupData] of allNodeSideGroupData) {
 		const bbox = getAbsoluteRect(nodeSideGroup.nodeData.node);
 		const lines = nodeSideGroupData.lines;
 		lines.sort((a, b) => {
-			const da = calculateSignedDistance(a);
-			const db = calculateSignedDistance(b);
-			if (da * db < 0)
-				return da < 0 ? -1 : 1;
-			return db - da;
+			const ka = computeNodeLineCompareKey(a);
+			const kb = computeNodeLineCompareKey(b);
+			if (ka.clusterIndex != kb.clusterIndex)
+				return ka.clusterIndex - kb.clusterIndex;
+			let dd = ka.signedDist - kb.signedDist;
+			if (ka.isSameSide)
+				dd = -dd;
+			return dd;
 		});
 		const lineCount = nodeSideGroupData.lines.length;
 		let isRearranged;
@@ -271,7 +306,10 @@ function drawAll() {
 		 * @typedef {{ index: number, perc: number }} AnchorBreakpoint
 		 * @type {AnchorBreakpoint[]}
 		 */
-		const bps = [{ index: 0, perc: 0 }, { index: lineCount, perc: 1 }];
+		const bps = [
+			{ index: 0, perc: getPerc(lines[0].nodeSideData.min, nodeSideGroupData) },
+			{ index: lineCount, perc: getPerc(lines[lineCount - 1].nodeSideData.max, nodeSideGroupData) },
+		];
 		do {
 			isRearranged = false;
 			let bpi = 0;
@@ -296,14 +334,14 @@ function drawAll() {
 					if (anchor[0] < nodeSideData.min) {
 						bps.splice(bpi + 1, 0, {
 							index: i,
-							perc: (nodeSideData.min - nodeSideGroupData.min) / (nodeSideGroupData.max - nodeSideGroupData.min),
+							perc: getPerc(nodeSideData.min, nodeSideGroupData),
 						});
 						isRearranged = true;
 					}
 					else if (anchor[0] > nodeSideData.max) {
 						bps.splice(bpi + 1, 0, {
 							index: i + 1,
-							perc: (nodeSideData.max - nodeSideGroupData.min) / (nodeSideGroupData.max - nodeSideGroupData.min),
+							perc: getPerc(nodeSideData.max, nodeSideGroupData),
 						});
 						isRearranged = true;
 					}
@@ -323,25 +361,44 @@ function drawAll() {
 	// Draw
 	for (let i = 0; i < requests.length; i++) {
 		const req = requests[i];
-		req.lineType.func(req.srcAnchor, req.dstAnchor);
+		req.lineType.func(req);
 	}
 }
 
-/** @typedef {(srcAnchor: Vec2, dstAnchor: Vec2) => void} DrawLineFunc*/
+/** @typedef {(req: LineRequest) => void} DrawLineFunc*/
+
+/**
+ * @param {LineRequest} req
+ */
+function makePathPoints(req) {
+	const srcAnchor = req.srcAnchor;
+	const dstAnchor = req.dstAnchor;
+
+	let crossY;
+	if (req.srcSide == req.dstSide) {
+		const side = req.srcSide;
+		crossY = Math.max(srcAnchor[1], dstAnchor[1]) + (side == Side.Top ? -12 : 12);
+	}
+	else {
+		crossY = (srcAnchor[1] + dstAnchor[1]) / 2;
+	}
+	return [srcAnchor, [srcAnchor[0], crossY], [dstAnchor[0], crossY], dstAnchor];
+}
 
 /** @type {DrawLineFunc} */
-function drawModifyingLine(srcAnchor, dstAnchor) {
-	/** @type {number} */
-	const markerHeight = document.getElementById("marker-arrow").markerHeight.baseVal;
-	markerHeight.convertToSpecifiedUnits(SVGLength.SVG_LENGTHTYPE_NUMBER);
-	dstAnchor[1] += markerHeight.value / 2;
-
+function drawModifyingLine(req) {
 	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 	svg.classList.add("modline");
 	const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
 
-	const pathY = Math.max(srcAnchor[1], dstAnchor[1]) + 12; // TODO: auto offset
-	const pathPoints = [srcAnchor, [srcAnchor[0], pathY], [dstAnchor[0], pathY], dstAnchor];
+	const pathPoints = makePathPoints(req);
+
+	/** @type {number} */
+	const markerHeight = document.getElementById("marker-arrow").markerHeight.baseVal;
+	markerHeight.convertToSpecifiedUnits(SVGLength.SVG_LENGTHTYPE_NUMBER);
+	const dstAnchor = req.dstAnchor;
+	dstAnchor[1] += markerHeight.value / 2;
+	
 	path.setAttribute("d", makeRoundedCornerPathData(pathPoints));
 	path.setAttribute("marker-end", "url(#marker-arrow)");
 
@@ -354,13 +411,13 @@ function drawModifyingLine(srcAnchor, dstAnchor) {
 }
 
 /** @type {DrawLineFunc} */
-function drawDefixingLine(srcAnchor, dstAnchor) {
+function drawDefixingLine(req) {
 	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 	svg.classList.add("modline");
 	const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
 
-	const pathY = Math.max(srcAnchor[1], dstAnchor[1]) - 12; // TODO: auto offset
-	const pathPoints = [srcAnchor, [srcAnchor[0], pathY], [dstAnchor[0], pathY], dstAnchor];
+	const pathPoints = makePathPoints(req);
+	
 	path.setAttribute("d", makeRoundedCornerPathData(pathPoints));
 
 	svg.appendChild(path);
@@ -397,12 +454,20 @@ function opposite(flow) {
 	return flow;
 }
 /**
- * @typedef {{ func: DrawLineFunc, sides: Side[] }} LineType
+ * @typedef {{ func: DrawLineFunc, srcSides: Side[], dstSides: Side[] }} LineType
  * @enum {LineType}
  */
 const LineTypes = {
-	Modifying: { func: drawModifyingLine, sides: [Side.Bottom] },
-	Defixing: { func: drawDefixingLine, sides: [Side.Top] },
+	Modifying: {
+		func: drawModifyingLine,
+		srcSides: [Side.Bottom, Side.Top],
+		dstSides: [Side.Bottom],
+	},
+	Defixing: {
+		func: drawDefixingLine,
+		srcSides: [Side.Top, Side.Bottom],
+		dstSides: [Side.Top, Side.Bottom],
+	},
 }
 
 return {
