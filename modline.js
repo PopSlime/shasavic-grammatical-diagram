@@ -75,12 +75,29 @@ function getAnchor(bbox, side, perc) {
  */
 function getAbsoluteRect(el) {
 	const rect = el.getBoundingClientRect();
+	let paddingX = 2;
+	if (el.classList.contains("officicle"))
+		paddingX = 16;
 	return {
-		x: rect.x + window.scrollX,
+		x: rect.x + window.scrollX + paddingX,
 		y: rect.y + window.scrollY,
-		width: rect.width,
+		width: rect.width - paddingX * 2,
 		height: rect.height,
 	};
+}
+
+/**
+ * @param {Element} node
+ */
+function getGroupNode(node) {
+	let result = null;
+	do {
+		const classList = node.classList;
+		if (classList.contains("officicle") || classList.contains("base"))
+			result = node;
+		node = node.parentElement;
+	} while (node);
+	return result;
 }
 
 /**
@@ -155,17 +172,55 @@ function prepareDrawAllOfType(dataAttrName, lineType) {
 function drawAll() {
 	// Collect nodes
 	/**
-	 * @typedef {{ center: Vec2, top: NodeSide, bottom: NodeSide }} NodeData
-	 * @typedef {{ node: Element, side: Side }} NodeSide
+	 * @typedef {{ node: Element, bbox: BoundingBox, center: Vec2, top: NodeSide, bottom: NodeSide, groupNode: Element }} NodeData
+	 * @typedef {{ nodeData: NodeData, side: Side }} NodeSide
 	 * @type {Map<Element, NodeData>& { getOrInsertComputed: (key: Element, callback: (key: Element) => NodeData) => NodeData }}
 	 */
 	const allNodeData = new Map();
 	/**
-	 * @typedef {{ flow: Flow, req: LineRequest }} NodeLineData
-	 * @typedef {{ lines: NodeLineData[] }} NodeSideData
+	 * @typedef {{ flow: Flow, req: LineRequest, nodeSideData: NodeSideData }} NodeLineData
+	 * @typedef {{ min: number, max: number, lines: NodeLineData[] }} NodeSideData
 	 * @type {Map<NodeSide, NodeSideData> & { getOrInsertComputed: (key: NodeSide, callback: (key: NodeSide) => NodeSideData) => NodeSideData }}
 	 */
 	const allNodeSideData = new Map();
+	/**
+	 * @type {Map<NodeSide, NodeSideData> & { getOrInsertComputed: (key: NodeSide, callback: (key: NodeSide) => NodeSideData) => NodeSideData }}
+	 */
+	const allNodeSideGroupData = new Map();
+	/**
+	 * @param {Element} node
+	 */
+	function getOrCreateNodeData(node) {
+		return allNodeData.getOrInsertComputed(node, node => {
+			const bbox = getAbsoluteRect(node);
+			const nodeData = {
+				node,
+				bbox,
+				center: getCenter(bbox),
+				groupNode: getGroupNode(node),
+			};
+			for (const k in Side) {
+				/** @type {Side} */
+				const side = Side[k];
+				nodeData[side] = { nodeData, side };
+			}
+			return nodeData;
+		});
+	}
+	/**
+	 * @param {Map<NodeSide, NodeSideData> & { getOrInsertComputed: (key: NodeSide, callback: (key: NodeSide) => NodeSideData) => NodeSideData }} map
+	 * @param {NodeSide} side
+	 */
+	function getOrCreateNodeSideData(map, side) {
+		return map.getOrInsertComputed(side, nodeSide => {
+			const bbox = nodeSide.nodeData.bbox;
+			return {
+				min: bbox.x,
+				max: bbox.x + bbox.width,
+				lines: [],
+			};
+		});
+	}
 	/**
 	 * @param {LineRequest} req
 	 * @param {Element} node
@@ -173,21 +228,15 @@ function drawAll() {
 	 * @param {Flow} flow
 	 */
 	function collectNode(req, node, side, flow) {
-		const nodeData = allNodeData.getOrInsertComputed(node, node => {
-			const nodeData = {
-				center: getCenter(getAbsoluteRect(node)),
-			};
-			for (const k in Side) {
-				/** @type {Side} */
-				const side = Side[k];
-				nodeData[side] = { node, side };
-			}
-			return nodeData;
-		});
-		const nodeSideData = allNodeSideData.getOrInsertComputed(nodeData[side], _ => ({
-			lines: [],
-		}));
-		nodeSideData.lines.push({ flow: flow, req });
+		const nodeData = getOrCreateNodeData(node);
+
+		const nodeSideData = getOrCreateNodeSideData(allNodeSideData, nodeData[side]);
+		const nodeLineData = { flow: flow, req, nodeSideData };
+		nodeSideData.lines.push(nodeLineData);
+
+		const nodeGroupData = getOrCreateNodeData(nodeData.groupNode);
+		const nodeSideGroupData = getOrCreateNodeSideData(allNodeSideGroupData, nodeGroupData[side]);
+		nodeSideGroupData.lines.push(nodeLineData);
 	}
 	for (let i = 0; i < requests.length; i++) {
 		const req = requests[i];
@@ -199,20 +248,75 @@ function drawAll() {
 	/**
 	 * @param {NodeLineData} line
 	 */
-	function calculateDistance(line) {
+	function calculateSignedDistance(line) {
 		const thisNodeCenter = allNodeData.get(line.req[line.flow]).center;
 		const oppositeNodeCenter = allNodeData.get(line.req[opposite(line.flow)]).center;
 		return oppositeNodeCenter[0] - thisNodeCenter[0];
 	}
-	// Arrange requests per node side
-	for (const [nodeSide, nodeSideData] of allNodeSideData) {
-		const bbox = getAbsoluteRect(nodeSide.node);
-		const lines = nodeSideData.lines;
-		lines.sort((a, b) => calculateDistance(a) - calculateDistance(b));
-		const lineCount = nodeSideData.lines.length;
-		for (let i = 0; i < lineCount; i++) {
-			const line = lines[i];
-			line.req[line.flow + "Anchor"] = getAnchor(bbox, nodeSide.side, (i + 1) / (lineCount + 1));
+	// Arrange requests per node side group
+	for (const [nodeSideGroup, nodeSideGroupData] of allNodeSideGroupData) {
+		const bbox = getAbsoluteRect(nodeSideGroup.nodeData.node);
+		const lines = nodeSideGroupData.lines;
+		lines.sort((a, b) => {
+			const da = calculateSignedDistance(a);
+			const db = calculateSignedDistance(b);
+			if (da * db < 0)
+				return da < 0 ? -1 : 1;
+			return db - da;
+		});
+		const lineCount = nodeSideGroupData.lines.length;
+		let isRearranged;
+		let iteration = 0;
+		/**
+		 * @typedef {{ index: number, perc: number }} AnchorBreakpoint
+		 * @type {AnchorBreakpoint[]}
+		 */
+		const bps = [{ index: 0, perc: 0 }, { index: lineCount, perc: 1 }];
+		do {
+			isRearranged = false;
+			let bpi = 0;
+			let bp0 = bps[0];
+			let bp1 = bps[1];
+			for (let i = 0; i < lineCount; i++) {
+				if (i >= bp1.index) {
+					bpi++;
+					bp0 = bps[bpi];
+					bp1 = bps[bpi + 1];
+				}
+				const line = lines[i];
+				const node = allNodeData.get(line.req[line.flow]);
+				const nodeSideData = allNodeSideData.get(node[nodeSideGroup.side]);
+				const bpPerc = (i - bp0.index + 1) / (bp1.index + 1);
+				const perc = (1 - bpPerc) * bp0.perc + bpPerc * bp1.perc;
+				const anchor = [
+					getAnchor(bbox, nodeSideGroup.side, perc)[0],
+					getAnchor(node.bbox, nodeSideGroup.side, perc)[1]
+				];
+				if (iteration < 10) {
+					if (anchor[0] < nodeSideData.min) {
+						bps.splice(bpi + 1, 0, {
+							index: i,
+							perc: (nodeSideData.min - nodeSideGroupData.min) / (nodeSideGroupData.max - nodeSideGroupData.min),
+						});
+						isRearranged = true;
+					}
+					else if (anchor[0] > nodeSideData.max) {
+						bps.splice(bpi + 1, 0, {
+							index: i + 1,
+							perc: (nodeSideData.max - nodeSideGroupData.min) / (nodeSideGroupData.max - nodeSideGroupData.min),
+						});
+						isRearranged = true;
+					}
+					if (isRearranged) {
+						iteration++;
+						break;
+					}
+				}
+				line.req[line.flow + "Anchor"] = anchor;
+			}
+		} while (isRearranged && iteration <= 10);
+		if (iteration >= 10) {
+			console.error("Could not arrange anchors within limited iterations", nodeSideGroup, nodeSideGroupData);
 		}
 	}
 
