@@ -90,7 +90,7 @@ function getAbsoluteRect(el) {
  * @param {Element} node
  */
 function getGroupNode(node) {
-	let result = null;
+	let result = node;
 	do {
 		const classList = node.classList;
 		if (classList.contains("officicle") || classList.contains("base"))
