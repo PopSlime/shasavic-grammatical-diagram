@@ -282,7 +282,7 @@ function drawAll() {
 		const oppositeNodeCenter = allNodeData.get(line.req[opposite(line.flow)]).center;
 		const signedDist = oppositeNodeCenter[0] - thisNodeCenter[0];
 		const isSameSide = line.req.srcSide == line.req.dstSide;
-		const clusterIndex = (signedDist < 0 ? 1 : 2) ^ (isSameSide ? 0 : 3);
+		const clusterIndex = (signedDist < 0 ? 1 : 2) ^ (isSameSide ? 1 : 0);
 		return { clusterIndex, signedDist, isSameSide };
 	}
 	// Arrange requests per node side group
