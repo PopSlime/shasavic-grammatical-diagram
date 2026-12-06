@@ -461,7 +461,7 @@ const LineTypes = {
 	Modifying: {
 		func: drawModifyingLine,
 		srcSides: [Side.Bottom, Side.Top],
-		dstSides: [Side.Bottom],
+		dstSides: [Side.Bottom, Side.Top],
 	},
 	Defixing: {
 		func: drawDefixingLine,
