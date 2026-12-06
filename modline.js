@@ -400,7 +400,10 @@ function drawModifyingLine(req) {
 	const markerHeight = document.getElementById("marker-arrow").markerHeight.baseVal;
 	markerHeight.convertToSpecifiedUnits(SVGLength.SVG_LENGTHTYPE_NUMBER);
 	const dstAnchor = req.dstAnchor;
-	dstAnchor[1] += markerHeight.value / 2;
+	if (req.dstSide == Side.Top)
+		dstAnchor[1] -= markerHeight.value / 2;
+	else
+		dstAnchor[1] += markerHeight.value / 2;
 	
 	path.setAttribute("d", makeRoundedCornerPathData(pathPoints));
 	path.setAttribute("marker-end", "url(#marker-arrow)");
