@@ -43,7 +43,7 @@ function vecNormalize(v) {
  * @param {Element} el
  */
 function getAnchorElement(el) {
-	if (el.classList.contains("axis"))
+	if (el.classList.contains("axis") || el.classList.contains("base"))
 		return el.firstElementChild;
 	return el;
 }
