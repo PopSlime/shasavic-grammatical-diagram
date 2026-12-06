@@ -96,7 +96,7 @@ function getGroupNode(node) {
 		if (classList.contains("officicle") || classList.contains("base"))
 			result = node;
 		node = node.parentElement;
-	} while (node);
+	} while (node && !node.classList.contains("quotation"));
 	return result;
 }
 

@@ -82,6 +82,14 @@
 	);
 	--inter-cofix-hue: 30;
 	--inter-cofix-color: oklch(var(--bg-luma) var(--bg-chroma) var(--inter-cofix-hue));
+	--quotation-shape: shape(
+		from 0 1em,
+		line to 0 0,
+		line to 1em 0,
+		move to 100% calc(100% - 1em),
+		line to 100% 100%,
+		line to calc(100% - 1em) 100%
+	);
 	--outline-color: white;
 }
 .officicle {
@@ -89,7 +97,7 @@
 	overflow: clip;
 	border-style: solid;
 	border-width: .15em;
-	& .officicle {
+	& *:not(.quotation) > .officicle {
 		border: none;
 		& > .officicle-child-wrapper:not(.suffix-wrapper) {
 			margin: 0;
@@ -244,6 +252,16 @@
 	padding: .20em;
 	aspect-ratio: 1;
 	min-inline-size: 2em;
+}
+.quotation {
+	display: inline-block;
+	margin-block: .25em;
+	border-color: oklch(var(--mark-luma) var(--mark-chroma) 30);
+	border-shape: var(--quotation-shape);
+	border-style: solid;
+	border-width: .15em;
+	padding-block: 1em;
+	padding-inline: .25em;
 }
 .base {
 	display: inline-block;
