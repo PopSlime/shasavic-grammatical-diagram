@@ -334,7 +334,7 @@
 }
 .axis {
 	display: inline-flex;
-	align-items: center;
+	align-items: baseline;
 }
 .axis-inner {
 	display: inline-block;
