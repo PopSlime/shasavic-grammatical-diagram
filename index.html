@@ -411,7 +411,7 @@
 			Modline.prepareDrawAllOfType("data-defixing-through", Modline.LineTypes.Defixing);
 			Modline.drawAll();
 		}
-		redrawAllLines();
+		window.onload = redrawAllLines;
 		window.onresize = redrawAllLines;
 	</script>
 </body>
