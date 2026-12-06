@@ -9,12 +9,14 @@
 		li {
 			padding-block: 1em;
 		}
-		.flow-diagram-container {
+		.flow-diagram-container, .inner-flow-diagram-container {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
 			row-gap: 3em;
 			column-gap: .5em;
+		}
+		.flow-diagram-container {
 			margin: 4em 2em;
 		}
 	</style>
@@ -279,7 +281,7 @@
 			<span>
 				<span class="casuant base">
 					<span class="axis">
-						<span class="quotation">
+						<div class="quotation inner-flow-diagram-container">
 							<span class="concasuant officicle" data-modifies="ex-d3-a1">
 								<span>
 									<span class="modificant base">
@@ -301,7 +303,7 @@
 							<span class="cofixed casuant base" data-defixing-through="ex-d3-c1">
 								<span class="axis" id="ex-d3-a2">cali</span><span>-y</span>
 							</span>
-						</span>
+						</div>
 					</span>
 				</span><span>:∅</span>
 			</span>

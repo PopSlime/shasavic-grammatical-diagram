@@ -332,6 +332,10 @@
 	border-block-end-style: dashed;
 	border-block-end-width: .10em;
 }
+.axis {
+	display: inline-flex;
+	align-items: center;
+}
 .axis-inner {
 	display: inline-block;
 	margin-block-end: -.10em;
