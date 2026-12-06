@@ -377,7 +377,10 @@ function makePathPoints(req) {
 	let crossY;
 	if (req.srcSide == req.dstSide) {
 		const side = req.srcSide;
-		crossY = Math.max(srcAnchor[1], dstAnchor[1]) + (side == Side.Top ? -12 : 12);
+		if (side == Side.Top)
+			crossY = Math.min(srcAnchor[1], dstAnchor[1]) - 12;
+		else
+			crossY = Math.max(srcAnchor[1], dstAnchor[1]) + 12;
 	}
 	else {
 		crossY = (srcAnchor[1] + dstAnchor[1]) / 2;
