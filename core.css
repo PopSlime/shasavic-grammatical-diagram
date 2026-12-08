@@ -97,7 +97,7 @@
 	overflow: clip;
 	border-style: solid;
 	border-width: .15em;
-	& *:not(.quotation) > .officicle {
+	& *:not(.quotation) > .officicle:not(.outlined) {
 		border: none;
 		& > .officicle-child-wrapper:not(.suffix-wrapper) {
 			margin: 0;
