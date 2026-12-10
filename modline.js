@@ -364,12 +364,27 @@ function drawAll() {
 		}
 	}
 
+	/**
+	 * @param {LineRequest} req
+	 */
+	function computeLineRequestCompareKey(req) {
+		const isSameSide = req.srcSide == req.dstSide;
+		const dist = Math.abs(req.srcAnchor[0] - req.dstAnchor[0]);
+		return { isSameSide, dist };
+	}
 	// Draw
+	requests.sort((a, b) => {
+		const ka = computeLineRequestCompareKey(a);
+		const kb = computeLineRequestCompareKey(b);
+		const c = (kb.isSameSide ? 1 : 0) - (ka.isSameSide ? 1 : 0);
+		if (c != 0)
+			return c;
+		return ka.dist - kb.dist;
+	});
 	for (let i = 0; i < requests.length; i++) {
 		const req = requests[i];
 		req.lineType.func(req);
 	}
-	console.log(crossings);
 }
 
 /** @typedef {(req: LineRequest) => void} DrawLineFunc*/
@@ -467,7 +482,6 @@ function makePathPoints(req) {
 				rearrangeFlag = false;
 				candidateCross = cross;
 			}
-			console.log("candidateCross", candidateCross, cross);
 			break;
 		}
 	} while (rearrangeFlag);
