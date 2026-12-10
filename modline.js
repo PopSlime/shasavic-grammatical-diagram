@@ -151,9 +151,15 @@ function setSvgBbox(svg, bbox) {
  * @type {LineRequest[]}
  */
 const requests = [];
+/**
+ * @typedef {{ cross: number, min: number, max: number }} LineCrossing
+ * @type {LineCrossing[]}
+ */
+const crossings = [];
 
 function reset() {
 	requests.length = 0;
+	crossings.length = 0;
 	const oldLines = document.getElementsByClassName("modline");
 	for (let i = oldLines.length - 1; i >= 0; --i) {
 		oldLines[i].remove();
@@ -363,9 +369,28 @@ function drawAll() {
 		const req = requests[i];
 		req.lineType.func(req);
 	}
+	console.log(crossings);
 }
 
 /** @typedef {(req: LineRequest) => void} DrawLineFunc*/
+
+/**
+ * @param {number} cross
+ */
+function binarySearchCrossings(cross) {
+	let l = 0, r = crossings.length - 1;
+	while (l <= r) {
+		const m = l + (r - l >> 1);
+		const c = crossings[m].cross;
+		if (c == cross)
+			return m;
+		if (c < cross)
+			l = m + 1;
+		else
+			r = m - 1;
+	}
+	return ~l;
+}
 
 /**
  * @param {LineRequest} req
@@ -374,18 +399,85 @@ function makePathPoints(req) {
 	const srcAnchor = req.srcAnchor;
 	const dstAnchor = req.dstAnchor;
 
-	let crossY;
+	let cross;
+	let crossMin = Number.NEGATIVE_INFINITY;
+	let crossMax = Number.POSITIVE_INFINITY;
 	if (req.srcSide == req.dstSide) {
 		const side = req.srcSide;
 		if (side == Side.Top)
-			crossY = Math.min(srcAnchor[1], dstAnchor[1]) - 12;
+			cross = crossMax = Math.min(srcAnchor[1], dstAnchor[1]) - 12;
 		else
-			crossY = Math.max(srcAnchor[1], dstAnchor[1]) + 12;
+			cross = crossMin = Math.max(srcAnchor[1], dstAnchor[1]) + 12;
 	}
 	else {
-		crossY = (srcAnchor[1] + dstAnchor[1]) / 2;
+		cross = (srcAnchor[1] + dstAnchor[1]) / 2;
+		crossMin = Math.min(srcAnchor[1], dstAnchor[1]) + 12;
+		crossMax = Math.max(srcAnchor[1], dstAnchor[1]) - 12;
 	}
-	return [srcAnchor, [srcAnchor[0], crossY], [dstAnchor[0], crossY], dstAnchor];
+	const min = Math.min(srcAnchor[0], dstAnchor[0]);
+	const max = Math.max(srcAnchor[0], dstAnchor[0]);
+
+	let rearrangeFlag;
+	let conflictingCrossMin = cross, conflictingCrossMax = cross, candidateCross = cross;
+	let it = 0;
+	do {
+		if (it++ >= 10)
+			break;
+		rearrangeFlag = false;
+		let i = binarySearchCrossings(candidateCross - 8);
+		if (i < 0)
+			i = ~i;
+		for (; i < crossings.length; i++) {
+			const crossing = crossings[i];
+			if (crossing.cross >= candidateCross + 8)
+				break;
+			if (
+				(min < crossing.min && max < crossing.min) ||
+				(min > crossing.max && max > crossing.max)
+			)
+				continue;
+			
+			const iCrossMin = crossing.cross - 8, iCrossMax = crossing.cross + 8;
+			if (conflictingCrossMin > iCrossMin) {
+				conflictingCrossMin = iCrossMin;
+				rearrangeFlag = true;
+			}
+			if (conflictingCrossMax < iCrossMax) {
+				conflictingCrossMax = iCrossMax;
+				rearrangeFlag = true;
+			}
+			if (!rearrangeFlag)
+				continue;
+			
+			let nextCandidateCross, nextCandidateCrossAlt;
+			if (cross - conflictingCrossMin <= conflictingCrossMax - cross) {
+				nextCandidateCross = conflictingCrossMin;
+				nextCandidateCrossAlt = conflictingCrossMax;
+			}
+			else {
+				nextCandidateCross = conflictingCrossMax;
+				nextCandidateCrossAlt = conflictingCrossMin;
+			}
+			if (nextCandidateCross >= crossMin && nextCandidateCross <= crossMax)
+				candidateCross = nextCandidateCross;
+			else if (nextCandidateCrossAlt >= crossMin && nextCandidateCrossAlt <= crossMax)
+				candidateCross = nextCandidateCrossAlt;
+			else {
+				console.error("No enough space to rearrange conflicting crossings", req);
+				rearrangeFlag = false;
+				candidateCross = cross;
+			}
+			console.log("candidateCross", candidateCross, cross);
+			break;
+		}
+	} while (rearrangeFlag);
+	cross = candidateCross;
+
+	let i = binarySearchCrossings(cross);
+	if (i < 0)
+		i = ~i;
+	crossings.splice(i, 0, { cross, min, max });
+	return [srcAnchor, [srcAnchor[0], cross], [dstAnchor[0], cross], dstAnchor];
 }
 
 /** @type {DrawLineFunc} */
