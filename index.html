@@ -70,6 +70,19 @@
 	<hr />
 	<ul>
 		<li>
+			同体:
+			<span class="casuant base">
+				<span class="axis" data-equicorp-with="ex-b1-a1">私</span>
+			</span>
+			<span class="commollary officicle">
+				<span>
+					<span class="casuant base">
+						<span class="axis" id="ex-b1-a1">田中</span>
+					</span><span>:が</span>
+				</span>
+			</span>
+		</li>
+		<li>
 			離辞:
 			<span class="defixing-start commollary officicle" data-defixing-through="ex-b2-c1">
 				<span>
@@ -368,6 +381,10 @@
 			<marker id="marker-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
 				<path d="M 0,0 Q 5,3 10,5 Q 5,7 0,10 Q 2,5 0,0 z" />
 			</marker>
+			<marker id="marker-equicorp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+				<rect x="3" width="1" height="10" />
+				<rect x="6" width="1" height="10" />
+			</marker>
 		</defs>
 	</svg>
 	<script>
@@ -409,6 +426,7 @@
 			Modline.reset();
 			Modline.prepareDrawAllOfType("data-modifies", Modline.LineTypes.Modifying);
 			Modline.prepareDrawAllOfType("data-defixing-through", Modline.LineTypes.Defixing);
+			Modline.prepareDrawAllOfType("data-equicorp-with", Modline.LineTypes.Equicorp);
 			Modline.drawAll();
 		}
 		window.onload = redrawAllLines;

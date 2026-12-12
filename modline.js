@@ -111,6 +111,18 @@ function getPerc(v, nodeSideGroupData) {
 /**
  * @param {Vec2[]} points
  */
+function makePathData(points) {
+	const p0 = points[0];
+	let d = "M" + p0[0] + "," + p0[1];
+	for (let i = 1; i < points.length; i++) {
+		const p = points[i];
+		d += " L " + p[0] + "," + p[1];
+	}
+	return d;
+}
+/**
+ * @param {Vec2[]} points
+ */
 function makeRoundedCornerPathData(points) {
 	let pc2;
 	let p0 = points[0];
@@ -540,6 +552,41 @@ function drawDefixingLine(req) {
 	setSvgBbox(svg, pathBbox);
 }
 
+/** @type {DrawLineFunc} */
+function drawEquicorpLine(req) {
+	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+	svg.classList.add("modline");
+	const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+
+	const pathPoints = makePathPoints(req);
+	
+	path.setAttribute("d", makeRoundedCornerPathData(pathPoints));
+	svg.appendChild(path);
+	
+	const auxPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+	auxPath.classList.add("aux-no-stroke");
+	
+	const halfLen = path.getTotalLength() / 2;
+	const mp0 = path.getPointAtLength(halfLen - 1);
+	const mp1 = path.getPointAtLength(halfLen);
+	const mp2 = path.getPointAtLength(halfLen + 1);
+	const auxPathPoints = [
+		[mp0.x, mp0.y],
+		[mp1.x, mp1.y],
+		[mp2.x, mp2.y],
+	];
+	
+	auxPath.setAttribute("d", makePathData(auxPathPoints));
+	auxPath.setAttribute("marker-mid", "url(#marker-equicorp)");
+	svg.appendChild(auxPath);
+	
+	svg.style.position = "absolute";
+	document.body.appendChild(svg);
+	setSvgBbox(svg, zeroBbox);
+	const pathBbox = getAbsoluteRect(path);
+	setSvgBbox(svg, pathBbox);
+}
+
 /**
  * @enum {string}
  */
@@ -577,6 +624,11 @@ const LineTypes = {
 	},
 	Defixing: {
 		func: drawDefixingLine,
+		srcSides: [Side.Top, Side.Bottom],
+		dstSides: [Side.Top, Side.Bottom],
+	},
+	Equicorp: {
+		func: drawEquicorpLine,
 		srcSides: [Side.Top, Side.Bottom],
 		dstSides: [Side.Top, Side.Bottom],
 	},

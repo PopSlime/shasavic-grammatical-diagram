@@ -374,10 +374,12 @@ svg.modline {
 	pointer-events: none;
 	& path {
 		fill: none;
-		stroke: var(--outline-color);
-		stroke-width: .10em;
+		&:not(.aux-no-stroke) {
+			stroke: var(--outline-color);
+			stroke-width: .10em;
+		}
 	}
 }
-#marker-arrow {
+#marker-arrow, #marker-equicorp {
 	fill: var(--outline-color);
 }
