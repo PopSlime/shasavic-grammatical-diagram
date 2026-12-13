@@ -368,6 +368,9 @@
 		border-width: .10em;
 	}
 }
+.hidden-morphosome {
+	text-decoration: double line-through oklch(var(--mark-luma) var(--mark-chroma) 30);
+}
 svg.modline {
 	overflow: visible;
 	pointer-events: none;
