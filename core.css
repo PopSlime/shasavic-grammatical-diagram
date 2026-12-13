@@ -90,6 +90,8 @@
 		line to 100% 100%,
 		line to calc(100% - 1em) 100%
 	);
+	--mark-color: oklch(var(--mark-luma) var(--mark-chroma) 30);
+	--mark-reverse-color: oklch(var(--mark-luma) var(--mark-chroma) 210);
 	--outline-color: white;
 }
 .officicle {
@@ -256,7 +258,7 @@
 .quotation {
 	display: inline-block;
 	margin-block: .25em;
-	border-color: oklch(var(--mark-luma) var(--mark-chroma) 30);
+	border-color: var(--mark-color);
 	border-shape: var(--quotation-shape);
 	border-style: solid;
 	border-width: .15em;
@@ -350,7 +352,7 @@
 	&::after {
 		content: "";
 		display: block;
-		border-color: oklch(var(--mark-luma) var(--mark-chroma) 30);
+		border-color: var(--mark-color);
 		border-shape: polygon(.15em 100%, 100% 100%, .35em 100%, .35em calc(100% + .1em));
 		border-style: solid;
 		border-width: .10em;
@@ -362,14 +364,14 @@
 	&::after {
 		content: "";
 		display: block;
-		border-color: oklch(var(--mark-luma) var(--mark-chroma) 210);
+		border-color: var(--mark-reverse-color);
 		border-shape: polygon(calc(100% - .15em) 100%, 0 100%, calc(100% - .35em) 100%, calc(100% - .35em) calc(100% + .1em));
 		border-style: solid;
 		border-width: .10em;
 	}
 }
 .hidden-morphosome {
-	text-decoration: double line-through oklch(var(--mark-luma) var(--mark-chroma) 30);
+	text-decoration: double line-through var(--mark-color);
 }
 svg.modline {
 	overflow: visible;

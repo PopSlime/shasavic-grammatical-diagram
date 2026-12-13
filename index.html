@@ -6,6 +6,7 @@
 	<meta name="color-scheme" content="dark" />
 	<meta name="viewport" content="width=device-width, height=device-height, user-scalable=yes" />
 	<link rel="stylesheet" href="core.css" />
+	<link rel="stylesheet" href="schemes.css" />
 	<style>
 		body {
 			min-width: 32em;
@@ -29,12 +30,19 @@
 	</style>
 	<script src="modline.js"></script>
 </head>
-<body>
+<body class="scheme-default">
 	<h1>文法図実験</h1>
 	<p>このページでは実験的なWeb機能を使って能符の境界線の形状を定義していますので、一部のブラウザーで動作しないかもしれません。</p>
 	<p>対応済のブラウザー：Chrome/Edge 147+、Opera 131+。未対応のブラウザー：Firefox、Safari。</p>
 	<hr />
 	<p>ソースコード：<a href="https://github.com/PopSlime/shasavic-grammatical-diagram">https://github.com/PopSlime/shasavic-grammatical-diagram</a></p>
+	<hr />
+	<div>
+		配色：
+		<input type="radio" name="scheme" id="scheme-default" checked /><label for="scheme-default">Default（デフォルト）</label>
+		<input type="radio" name="scheme" id="scheme-shasavic" /><label for="scheme-shasavic">Shasavic（沙式）</label>
+		<input type="radio" name="scheme" id="scheme-high-contrast" /><label for="scheme-high-contrast">High Contrast（ハイコントラスト）</label>
+	</div>
 	<hr />
 	<ul>
 		<li>
@@ -501,6 +509,15 @@
 		}
 		window.onload = redrawAllLines;
 		window.onresize = redrawAllLines;
+	</script>
+	<script>
+		let currentScheme = "scheme-default";
+		document.querySelectorAll("input[name=scheme]").forEach(e => {
+			e.onchange = () => {
+				document.body.classList.remove(currentScheme);
+				document.body.classList.add(currentScheme = e.id);
+			};
+		});
 	</script>
 </body>
 </html>
