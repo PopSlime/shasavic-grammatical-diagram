@@ -1,0 +1,47 @@
+.scheme-shasavic {
+	background-color: #605F7D;
+	--casuant-color: #F9AAC7;
+	--casuant-outline-color: #F96DA1;
+	--cordant-color: #8EC6EF;
+	--cordant-outline-color: #33A0EF;
+	--modificant-color: #A4DD7A;
+	--modificant-outline-color: #71C338;
+	--cordial-color: var(--cordant-color);
+	--cordial-outline-color: var(--cordant-outline-color);
+	--concasuant-color: var(--modificant-color);
+	--concasuant-outline-color: var(--modificant-outline-color);
+	--commollary-color: #F9C687;
+	--commollary-outline-color: #F98A12;
+	--consarcinal-color: #E198F3;
+	--consarcinal-outline-color: #CC13F9;
+	--inter-cofix-color: #F99595;
+	--mark-color: #E5585D;
+	--mark-reverse-color: #26ABD8;
+}
+
+.scheme-high-contrast {
+	--bg-luma: 0.4;
+	--bg-chroma: 0.1;
+	--mark-luma: 0.8;
+	--mark-chroma: 0.2;
+	--outline-luma: 0.7;
+	--outline-chroma: 0.2;
+	--casuant-color: oklch(var(--bg-luma) var(--bg-chroma) var(--casuant-hue));
+	--casuant-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--casuant-hue));
+	--cordant-color: oklch(var(--bg-luma) var(--bg-chroma) var(--cordant-hue));
+	--cordant-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--cordant-hue));
+	--modificant-color: oklch(var(--bg-luma) var(--bg-chroma) var(--modificant-hue));
+	--modificant-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--modificant-hue));
+	--cordial-color: var(--cordant-color);
+	--cordial-outline-color: var(--cordant-outline-color);
+	--concasuant-color: var(--modificant-color);
+	--concasuant-outline-color: var(--modificant-outline-color);
+	--commollary-color: oklch(var(--bg-luma) var(--bg-chroma) var(--commollary-hue));
+	--commollary-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--commollary-hue));
+	--consarcinal-color: oklch(var(--bg-luma) var(--bg-chroma) var(--consarcinal-hue));
+	--consarcinal-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--consarcinal-hue));
+	--inter-cofix-color: oklch(var(--bg-luma) var(--bg-chroma) var(--inter-cofix-hue));
+	--mark-color: oklch(var(--mark-luma) var(--mark-chroma) 30);
+	--mark-reverse-color: oklch(var(--mark-luma) var(--mark-chroma) 210);
+	--outline-color: oklch(0.92 0 0);
+}
