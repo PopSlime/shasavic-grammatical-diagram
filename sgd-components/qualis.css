@@ -1,0 +1,92 @@
+:host {
+	--qualis-defixing-start: 0;
+	--qualis-defixing-end: 0;
+	--qualis-has-cofix: 0;
+	--qualis-sibling-first: 0;
+	--qualis-sibling-last: 0;
+	&:has(> sgd-cofix) {
+		--qualis-has-cofix: 1;
+	}
+}
+:host([type=casuant]) {
+	--qualis-color: var(--casuant-color);
+	--qualis-mark: "*";
+	--qualis-outline-color: var(--casuant-outline-color);
+}
+:host([type=cordant]) {
+	--qualis-color: var(--cordant-color);
+	--qualis-mark: "#";
+	--qualis-outline-color: var(--cordant-outline-color);
+}
+:host([type=modificant]) {
+	--qualis-color: var(--modificant-color);
+	--qualis-mark: "+";
+	--qualis-outline-color: var(--modificant-outline-color);
+}
+:host([defixing=start]) {
+	--qualis-defixing-start: 1;
+}
+:host([defixing=end]) {
+	--qualis-defixing-end: 1;
+}
+:host(:first-child) {
+	--qualis-sibling-first: 1;
+}
+:host(:last-child) {
+	--qualis-sibling-last: 1;
+}
+
+#outer {
+	display: inline-block;
+	margin-inline: .25em;
+	border-color: var(--outline-color);
+	border-radius: .25em;
+	border-style: solid;
+	border-width: .05em;
+	padding-block: .20em;
+	padding-inline: .25em;
+	background-color: var(--qualis-color);
+}
+@container style(--qualis-defixing-start: 1) {
+	#outer {
+		border-inline-end-width: 0;
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
+}
+@container style(--qualis-defixing-end: 1) {
+	#outer {
+		border-inline-start-width: 0;
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+	}
+}
+@container style(--qualis-has-cofix: 1) {
+	#inner {
+		display: inline-block;
+		margin-block-end: -.10em;
+		border-color: var(--qualis-outline-color);
+		border-block-end-style: dashed;
+		border-block-end-width: .10em;
+	}
+}
+@container style(--qualis-sibling-first: 1) {
+	#outer {
+		margin-inline-start: 0;
+	}
+}
+@container style(--qualis-sibling-last: 1) {
+	#outer {
+		margin-inline-end: 0;
+	}
+}
+@container style(--officium-child-border-collapse-start: 1) {
+	#outer-border {
+		padding-inline-start: 4em;
+	}
+}
+@container style(--officium-child-border-collapse-end: 1) {
+	#outer-border {
+		padding-inline-end: 4em;
+	}
+}

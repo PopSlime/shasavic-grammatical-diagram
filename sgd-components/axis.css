@@ -1,0 +1,14 @@
+:host {
+	display: inline-block;
+	&::after {
+		content: var(--qualis-mark);
+		font-family: Qoz;
+	}
+}
+#inner {
+	display: inline-block;
+	margin-block-end: -.10em;
+	border-block-end-color: var(--qualis-outline-color);
+	border-block-end-style: solid;
+	border-block-end-width: .10em;
+}

@@ -1,0 +1,68 @@
+:host {
+	display: inline-block;
+	z-index: 100;
+	pointer-events: none;
+}
+#outer {
+	pointer-events: auto;
+}
+@container style(--officium-child: 1) {
+	#outer-border {
+		display: flex;
+		align-items: center;
+		margin: -.15em;
+		border-color: var(--officium-outline-color, var(--this-officium-outline-color));
+		border-shape: var(--officium-shape, var(--this-officium-shape));
+		border-style: solid;
+		border-width: .25em;
+		padding-block: .20em;
+		padding-inline: .50em;
+		background-color: var(--officium-color, var(--this-officium-color));
+	}
+	::slotted(*) {
+		--officium-child: 0;
+		--officium-color: initial;
+		--officium-outline-color: initial;
+		--officium-shape: initial;
+		--officium-child-border-collapse-start: 0;
+		--officium-child-border-collapse-end: 0;
+		--officium-child-ito: 0;
+		--officium-defixing-start: 0;
+		--officium-defixing-end: 0;
+	}
+	@container style(--officium-child-border-collapse-start: 1) {
+		#outer-border {
+			padding-inline-start: 4.5em;
+		}
+	}
+	@container style(--officium-child-border-collapse-end: 1) {
+		#outer-border {
+			padding-inline-end: 4.5em;
+		}
+	}
+	@container style(--officium-child-ito: 1) {
+		#outer-border {
+			mask: repeating-conic-gradient(#000 -2.5deg 2.5deg, transparent 2.5deg 7.5deg), linear-gradient(#000 0 0) content-box;
+		}
+	}
+	@container style(--officium-child-border-collapse-start: 1) and style(--officium-child-ito: 1) {
+		#outer-border {
+			mask: repeating-conic-gradient(at calc(50% + 2em) 50%, #000 -2.5deg 2.5deg, transparent 2.5deg 7.5deg), linear-gradient(#000 0 0) content-box;
+		}
+	}
+	@container style(--officium-child-border-collapse-end: 1) and style(--officium-child-ito: 1) {
+		#outer-border {
+			mask: repeating-conic-gradient(at calc(50% - 2em) 50%, #000 -2.5deg 2.5deg, transparent 2.5deg 7.5deg), linear-gradient(#000 0 0) content-box;
+		}
+	}
+	@container style(--officium-defixing-start: 1) {
+		#outer-border {
+			padding-inline-end: .75em;
+		}
+	}
+	@container style(--officium-defixing-end: 1) {
+		#outer-border {
+			padding-inline-start: .75em;
+		}
+	}
+}

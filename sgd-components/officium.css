@@ -1,0 +1,118 @@
+:host {
+	--this-officium-color: initial;
+	--this-officium-outline-color: initial;
+	--this-officium-shape: initial;
+	--this-officium-defixing-start: 0;
+	--this-officium-defixing-end: 0;
+}
+:host([type=cordical]) {
+	--this-officium: "cordical";
+	--this-officium-color: var(--cordical-color);
+	--this-officium-outline-color: var(--cordical-outline-color);
+	--this-officium-shape: var(--cordical-shape);
+}
+@container style(--this-officium: "cordical") {
+	::slotted(*) {
+		--officium-color: var(--cordical-color);
+		--officium-outline-color: var(--cordical-outline-color);
+		--officium-shape: var(--cordical-shape);
+	}
+}
+:host([type=concasuant]) {
+	--this-officium: "concasuant";
+	--this-officium-color: var(--concasuant-color);
+	--this-officium-outline-color: var(--concasuant-outline-color);
+	--this-officium-shape: var(--concasuant-shape);
+}
+@container style(--this-officium: "concasuant") {
+	::slotted(*) {
+		--officium-color: var(--concasuant-color);
+		--officium-outline-color: var(--concasuant-outline-color);
+		--officium-shape: var(--concasuant-shape);
+	}
+}
+:host([type=commollary]) {
+	--this-officium: "commollary";
+	--this-officium-color: var(--commollary-color);
+	--this-officium-outline-color: var(--commollary-outline-color);
+	--this-officium-shape: var(--commollary-shape);
+}
+@container style(--this-officium: "commollary") {
+	::slotted(*) {
+		--officium-color: var(--commollary-color);
+		--officium-outline-color: var(--commollary-outline-color);
+		--officium-shape: var(--commollary-shape);
+	}
+}
+:host([type=consarcinal]) {
+	--this-officium: "consarcinal";
+	--this-officium-color: var(--consarcinal-color);
+	--this-officium-outline-color: var(--consarcinal-outline-color);
+	--this-officium-shape: var(--consarcinal-shape);
+}
+@container style(--this-officium: "consarcinal") {
+	::slotted(*) {
+		--officium-color: var(--consarcinal-color);
+		--officium-outline-color: var(--consarcinal-outline-color);
+		--officium-shape: var(--consarcinal-shape);
+	}
+}
+
+#outer {
+	display: inline-flex;
+	overflow: clip;
+	position: relative;
+	border-color: var(--outline-color);
+	border-shape: var(--this-officium-shape);
+	border-style: solid;
+	border-width: .15em;
+	background-color: var(--this-officium-color);
+}
+::slotted(*) {
+	display: inline-flex;
+	overflow: clip;
+	margin: -.15em;
+	border-color: var(--officium-color);
+	border-shape: var(--officium-shape);
+	border-style: solid;
+	border-width: .15em;
+	--officium-child: 1;
+	--officium-child-border-collapse-start: 0;
+	--officium-child-border-collapse-end: 0;
+	--officium-child-ito: 0;
+}
+@container style(--officium-child-border-collapse-start: 1) {
+	#outer-border {
+		padding-inline-start: 4.25em;
+	}
+}
+@container style(--officium-child-border-collapse-end: 1) {
+	#outer-border {
+		padding-inline-end: 4.25em;
+	}
+}
+
+:host([defixing=start]) {
+	--this-officium-defixing-start: 1;
+}
+@container style(--this-officium-defixing-start: 1) {
+	#outer {
+		clip-path: polygon(0 0, calc(100% - .75em) 0, calc(100% - .75em) 100%, 0 100%);
+		margin-inline-end: -.75em;
+	}
+	::slotted(*) {
+		--officium-defixing-start: 1;
+	}
+}
+:host([defixing=end]) {
+	--this-officium-defixing-end: 1;
+}
+@container style(--this-officium-defixing-end: 1) {
+	#outer {
+		clip-path: polygon(.75em 0, 100% 0, 100% 100%, .75em 100%);
+		margin-inline-start: -.75em;
+	}
+	::slotted(*) {
+		--officium-defixing-end: 1;
+	}
+}

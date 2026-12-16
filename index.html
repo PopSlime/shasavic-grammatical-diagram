@@ -6,6 +6,7 @@
 	<meta name="color-scheme" content="dark" />
 	<meta name="viewport" content="width=device-width, height=device-height, user-scalable=yes" />
 	<link rel="stylesheet" href="core.css" />
+	<link rel="stylesheet" href="core-legacy.css" />
 	<link rel="stylesheet" href="schemes.css" />
 	<style>
 		body {
@@ -28,6 +29,7 @@
 			padding-block: 1em;
 		}
 	</style>
+	<script type="module" src="sgd-components.js"></script>
 	<script src="modline.js"></script>
 </head>
 <body class="scheme-default">
@@ -47,45 +49,43 @@
 	<ul>
 		<li>
 			格体:
-			<span class="casuant base">
-				<span class="axis">私</span>
-			</span>
+			<sgd-qualis type="casuant">
+				<sgd-axis>私</sgd-axis>
+			</sgd-qualis>
 		</li>
 		<li>
 			実心→心子:
-			<span class="cordical officicle">
-				<span>
-					<span class="cordant base">
-						<span class="axis">わかr</span>
-					</span><span>-u</span>
-				</span>
-			</span>
+			<sgd-officium type="cordical">
+				<sgd-qualis type="cordant">
+					<sgd-axis>わかr</sgd-axis>
+				</sgd-qualis><sgd-cofix>-u</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			飾定→連格:
-			<span class="concasuant officicle">
-				<span>
-					<span class="modificant base">
-						<span class="axis">かわい</span>
-					</span><span>-i</span>
-				</span>
-			</span>
+			<sgd-officium type="concasuant">
+				<sgd-qualis type="modificant">
+					<sgd-axis>かわい</sgd-axis>
+				</sgd-qualis><sgd-cofix>-i</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			格体→連象:
-			<span class="commollary officicle">
-				<span>
-					<span class="casuant base">
-						<span class="axis">私</span>
-					</span><span>:が</span>
-				</span>
-			</span>
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis>私</sgd-axis>
+				</sgd-qualis><sgd-cofix>:が</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			連包:
-			<span class="consarcinal officicle">
-				<span>そして<span class="cordical officicle"><span>…</span></span></span>
-			</span>
+			<sgd-officium type="consarcinal">
+				<sgd-cofix>そして</sgd-cofix><sgd-officium type="cordical">
+					<sgd-qualis type="cordant">
+						<sgd-axis>…</sgd-axis>
+					</sgd-qualis><sgd-cofix>-◎</sgd-cofix>
+				</sgd-officium>
+			</sgd-officium>
 		</li>
 		<li>
 			副合辞:
@@ -96,363 +96,281 @@
 	<ul>
 		<li>
 			同体:
-			<span class="casuant base">
-				<span class="axis" data-equicorp-with="ex-b1-a1">私</span>
-			</span>
-			<span class="commollary officicle">
-				<span>
-					<span class="casuant base">
-						<span class="axis" id="ex-b1-a1">田中</span>
-					</span><span>:が</span>
-				</span>
-			</span>
+			<sgd-qualis type="casuant">
+				<sgd-axis equicorp-with="ex-b1-a1">私</sgd-axis>
+			</sgd-qualis>
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis id="ex-b1-a1">田中</sgd-axis>
+				</sgd-qualis><sgd-cofix>:が</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			離辞:
 			<span lang="en">
-				<span class="defixing-start commollary officicle" data-defixing-through="ex-b2-c1">
-					<span>
-						<span>in::</span>
-					</span>
-				</span>
-				<span class="defixing-start cofixed casuant base" data-defixing-through="ex-b2-b1">a--</span>
-				<span class="concasuant officicle" data-modifies="ex-b2-a1">
-					<span>
-						<span class="modificant base">
-							<span class="axis">big</span>
-						</span><span>-◎</span>
-					</span>
-				</span>
-				<span class="defixing-end commollary officicle" id="ex-b2-c1">
-					<span>
-						<span class="defixing-end cofixed casuant base" id="ex-b2-b1">
-							<span class="axis" id="ex-b2-a1">house</span>
-						</span>
-					</span>
-				</span>
+				<sgd-officium type="commollary" defixing="start" defixing-through="ex-b2-c1">
+					<sgd-cofix>in::</sgd-cofix>
+				</sgd-officium>
+				<sgd-qualis type="casuant" defixing="start" defixing-through="ex-b2-b1">
+					<sgd-cofix>a--</sgd-cofix>
+				</sgd-qualis>
+				<sgd-officium type="concasuant" modifies="ex-b2-a1">
+					<sgd-qualis type="modificant">
+						<sgd-axis>big</sgd-axis>
+					</sgd-qualis><sgd-cofix>-◎</sgd-cofix>
+				</sgd-officium>
+				<sgd-officium type="commollary" defixing="end" id="ex-b2-c1">
+					<sgd-qualis type="casuant" defixing="end" id="ex-b2-b1">
+						<sgd-axis id="ex-b2-a1">house</sgd-axis>
+					</sgd-qualis>
+				</sgd-officium>
 			</span>
 		</li>
 		<li>
 			副合辞:
-			<span class="casuant base">
-				<span class="axis" data-defixing-through="ex-b4-c1">君</span>
-			</span>
+			<sgd-qualis type="casuant">
+				<sgd-axis defixing-through="ex-b4-c1">君</sgd-axis>
+			</sgd-qualis>
 			<span class="inter-cofix" id="ex-b4-c1">と</span>
-			<span class="commollary officicle">
-				<span>
-					<span class="casuant base">
-						<span class="axis" data-defixing-through="ex-b4-c1">私</span>
-					</span><span>:が</span>
-				</span>
-			</span>
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis defixing-through="ex-b4-c1">私</sgd-axis>
+				</sgd-qualis><sgd-cofix>:が</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			補助結合:
-			<span class="commollary officicle" data-modifies="ex-b5-a1">
-				<span>
-					<span class="cordant base">
-						<span class="axis">見</span>
-					</span><span>-て</span>
-				</span>
-			</span>
+			<sgd-officium type="commollary" modifies="ex-b5-a1">
+				<sgd-qualis type="cordant">
+					<sgd-axis>見</sgd-axis>
+				</sgd-qualis><sgd-cofix>-て</sgd-cofix>
+			</sgd-officium>
 			≈
-			<span class="cordical officicle">
-				<span>
-					<span class="cordant base">
-						<span class="axis" id="ex-b5-a1">くれ</span>
-					</span><span>-[r]u</span>
-				</span>
-			</span>
+			<sgd-officium type="cordical">
+				<sgd-qualis type="cordant">
+					<sgd-axis id="ex-b5-a1">くれ</sgd-axis>
+				</sgd-qualis><sgd-cofix>-[r]u</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			疑似副辞:
-			<span class="concasuant officicle" data-modifies="ex-b6-a1">
-				<span>
-					<span class="modificant base">
-						<span class="axis">あらゆる</span>
-					</span><span>-◎</span>
-				</span>
-			</span>
-			<span class="casuant base">
-				<span class="axis" id="ex-b6-a1">方法</span>
-			</span>
+			<sgd-officium type="concasuant" modifies="ex-b6-a1">
+				<sgd-qualis type="modificant">
+					<sgd-axis>あらゆる</sgd-axis>
+				</sgd-qualis><sgd-cofix>-◎</sgd-cofix>
+			</sgd-officium>
+			<sgd-qualis type="casuant">
+				<sgd-axis id="ex-b6-a1">方法</sgd-axis>
+			</sgd-qualis>
 		</li>
 		<li>
 			非転能:
-			<span class="cordical officicle">
-				<span>
-					<span class="cordant base">
-						<span class="axis">わかr</span>
-					</span><span>-u</span>
-				</span><span class="suffix">.よ</span>
-			</span>
+			<sgd-officium type="cordical">
+				</sgd-cofix><sgd-qualis type="cordant">
+					<sgd-axis>わかr</sgd-axis>
+				</sgd-qualis><sgd-cofix>-u</sgd-cofix><sgd-cofix>.よ</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			非転質:
-			<span class="cofixed modificant base" lang="en">
-				<span class="axis">small</span>-er
-			</span>
+			<sgd-qualis type="modificant" lang="en">
+				<sgd-axis>small</sgd-axis><sgd-cofix>-er</sgd-cofix>
+			</sgd-qualis>
 		</li>
 		<li>
 			引用格体:
-			<span class="commollary officicle">
-				<span>
-					<span class="casuant base">
-						<span class="axis">
-							<span class="quotation">
-								<span class="cordical officicle">
-									<span>
-										<span class="cordant base">
-											<span class="axis">聞k</span>
-										</span><span>-e</span>
-									</span>
-								</span>
-							</span>
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis>
+						<span class="quotation">
+							<sgd-officium type="cordical">
+								<sgd-qualis type="cordant">
+									<sgd-axis>聞k</sgd-axis>
+								</sgd-qualis><sgd-cofix>-e</sgd-cofix>
+							</sgd-officium>
 						</span>
-					</span><span>:と</span>
-				</span>
-			</span>
+					</sgd-axis>
+				</sgd-qualis><sgd-cofix>:と</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			隠れ素体:
-			<span class="concasuant officicle" data-modifies="ex-b10-a1">
-				<span>
-					<span class="commollary officicle">
-						<span>
-							<span class="casuant base">
-								<span class="axis">患者</span>
-							</span><span>:<span class="hidden-morphosome">を</span></span>
-						</span>
-					</span><span>.の</span>
-				</span>
-			</span>
-			<span class="casuant base">
-				<span class="axis" id="ex-b10-a1">治療</span>
-			</span>
+			<sgd-officium type="concasuant" modifies="ex-b10-a1">
+				<sgd-officium type="commollary">
+					<sgd-qualis type="casuant">
+						<sgd-axis>患者</sgd-axis>
+					</sgd-qualis><sgd-cofix>:<span class="hidden-morphosome">を</span></sgd-cofix>
+				</sgd-officium><sgd-cofix>.の</sgd-cofix>
+			</sgd-officium>
+			<sgd-qualis type="casuant">
+				<sgd-axis id="ex-b10-a1">治療</sgd-axis>
+			</sgd-qualis>
 		</li>
 		<li>
 			順行修飾:
-			<span class="commollary officicle" lang="en">
-				<span>
-					<span class="cofixed casuant base">
-						the--<span class="axis">door</span>-s
-					</span><span class="forward-modification">:◎</span>
-				</span>
-			</span>
+			<sgd-officium type="commollary" lang="en">
+				<sgd-qualis type="casuant">
+					the--<sgd-axis>door</sgd-axis>-s
+				</sgd-qualis><sgd-cofix class="forward-modification">:◎</sgd-cofix>
+			</sgd-officium>
 		</li>
 		<li>
 			逆行修飾:
-			<span class="commollary officicle" lang="en">
-				<span>
-					<span class="modificant base" lang="en">
-						<span class="axis">
-							<span class="cordant base">
-								<span class="axis">close</span>
-							</span><span>-ed</span>
-						</span>
-					</span><span class="backward-modification">-◎</span>
-				</span>
-			</span>
+			<sgd-officium type="commollary" lang="en">
+				<sgd-qualis type="modificant" lang="en">
+					<sgd-axis>
+						<sgd-qualis type="cordant">
+							<sgd-axis>close</sgd-axis>
+						</sgd-qualis><sgd-cofix>-ed</sgd-cofix>
+					</sgd-axis>
+				</sgd-qualis><sgd-cofix class="backward-modification">-◎</sgd-cofix>
+			</sgd-officium>
 		</li>
 	</ul>
 	<hr />
 	<div class="flow-diagram-container" lang="en">
-		<span class="commollary officicle" data-modifies="ex-c1-a1">
-			<span>
-				<span class="cofixed casuant base">
-					the--<span class="axis">door</span>-s
-				</span><span class="forward-modification">:◎</span>
-			</span>
-		</span>
-		<span class="cordical officicle">
-			<span>
-				<span class="cordant base">
-					<span class="axis" id="ex-c1-a1">stay</span>
-				</span><span>-◎</span>
-			</span>
-		</span>
-		<span class="commollary officicle" data-modifies="ex-c1-a1">
-			<span>
-				<span class="modificant base" lang="en">
-					<span class="axis">
-						<span class="cordant base">
-							<span class="axis">close</span>
-						</span><span>-ed</span>
-					</span>
-				</span><span class="backward-modification">-◎</span>
-			</span>
-		</span>.
+		<sgd-officium type="commollary" modifies="ex-c1-a1">
+			<sgd-qualis type="casuant">
+				<sgd-cofix>the--</sgd-cofix><sgd-axis>door</sgd-axis><sgd-cofix>-s</sgd-cofix>
+			</sgd-qualis><sgd-cofix class="forward-modification">:◎</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="cordical">
+			<sgd-qualis type="cordant">
+				<sgd-axis id="ex-c1-a1">stay</sgd-axis>
+			</sgd-qualis><sgd-cofix>-◎</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="commollary" modifies="ex-c1-a1">
+			<sgd-qualis type="modificant">
+				<sgd-axis>
+					<sgd-qualis type="cordant">
+						<sgd-axis>close</sgd-axis>
+					</sgd-qualis><sgd-cofix>-ed</sgd-cofix>
+				</sgd-axis>
+			</sgd-qualis><sgd-cofix class="backward-modification">-◎</sgd-cofix>
+		</sgd-officium>.
 	</div>
 	<hr />
 	<div class="flow-diagram-container" lang="qsf-Latn">
-		<span class="cordical officicle">
-			<span>
-				<span class="cordant base">
-					<span class="axis" id="ex-d1-a1">pract</span>
-				</span><span>-ypt</span>
-			</span><span class="suffix">.strå</span><span class="suffix">.wui</span>
-		</span>
-		<span class="commollary officicle" data-modifies="ex-d1-a1">
-			<span>
-				<span class="casuant base">
-					<span class="axis" id="ex-d1-a2">yo</span>
-				</span><span>:raf</span>
-			</span>
-		</span>
-		<span class="concasuant officicle" data-modifies="ex-d1-a2">
-			<span>
-				<span class="commollary officicle">
-					<span>
-						<span class="casuant base">
-							<span class="axis">
-								<span class="cofixed cordant base">
-									<span class="axis" id="ex-d1-a3">pac</span><span>-r</span>
-								</span><span>.ella</span>
-							</span>
-						</span><span>:∅</span>
-					</span>
-				</span><span>.då</span>
-			</span><span class="suffix backward-modification">.scy</span>
-		</span>
-		<span class="commollary officicle" data-modifies="ex-d1-a3">
-			<span>
-				<span class="casuant base">
-					<span class="axis">cystata</span>
-				</span><span>:∅</span>
-			</span>
-		</span>.
+		<sgd-officium type="cordical">
+			<sgd-qualis type="cordant">
+				<sgd-axis id="ex-d1-a1">pract</sgd-axis>
+			</sgd-qualis><sgd-cofix>-ypt</sgd-cofix><sgd-cofix>.strå</sgd-cofix><sgd-cofix>.wui</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="commollary" modifies="ex-d1-a1">
+			<sgd-qualis type="casuant">
+				<sgd-axis id="ex-d1-a2">yo</sgd-axis>
+			</sgd-qualis><sgd-cofix>:raf</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="concasuant" modifies="ex-d1-a2">
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis>
+						<sgd-qualis type="cofixed cordant">
+							<sgd-axis id="ex-d1-a3">pac</sgd-axis><sgd-cofix>-r</sgd-cofix>
+						</sgd-qualis><sgd-cofix>.ella</sgd-cofix>
+					</sgd-axis>
+				</sgd-qualis><sgd-cofix>:∅</sgd-cofix>
+			</sgd-officium><sgd-cofix>.då</sgd-cofix><sgd-cofix class="backward-modification">.scy</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="commollary" modifies="ex-d1-a3">
+			<sgd-qualis type="casuant">
+				<sgd-axis>cystata</sgd-axis>
+			</sgd-qualis><sgd-cofix>:∅</sgd-cofix>
+		</sgd-officium>.
 	</div>
 	<div class="flow-diagram-container" lang="qsf-Latn">
-		<span class="commollary officicle" data-modifies="ex-d2-a1">
-			<span>
-				<span class="commollary officicle">
-					<span>
-						<span class="casuant base">
-							<span class="axis">mysná</span>
-						</span><span>:am</span>
-					</span>
-				</span><span class="forward-modification">..nu</span>
-			</span>
-		</span>
-		<span class="cordical officicle">
-			<span>
-				<span class="cordant base">
-					<span class="axis" id="ex-d2-a1">sny</span>
-				</span><span>-∅</span>
-			</span>
-		</span>
-		<span class="commollary officicle" data-modifies="ex-d2-a1">
-			<span>
-				<span class="casuant base">
-					<span class="axis" id="ex-d2-a2">yuct</span>
-				</span><span>:∅</span>
-			</span>
-		</span>,
-		<span class="concasuant officicle" data-modifies="ex-d2-a2">
-			<span>
-				<span class="cordical officicle">
-					<span>
-						<span class="cordant base">
-							<span class="axis" id="ex-d2-a3">fsy</span>
-						</span><span>-∅</span>
-					</span><span class="suffix">.språ</span><span class="suffix">.na</span>
-				</span><span>.då</span>
-			</span><span class="suffix">-ruim</span><span class="suffix backward-modification">.scy</span>
-		</span>
-		<span class="commollary officicle" data-modifies="ex-d2-a3">
-			<span>
-				<span class="casuant base">
-					<span class="axis" id="ex-d2-a2">viart</span>
-				</span><span>:∅</span>
-			</span>
-		</span>.
+		<sgd-officium type="commollary" modifies="ex-d2-a1">
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis>mysná</sgd-axis>
+				</sgd-qualis><sgd-cofix>:am</sgd-cofix>
+			</sgd-officium ><sgd-cofix class="forward-modification">..nu</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="cordical">
+			<sgd-qualis type="cordant">
+				<sgd-axis id="ex-d2-a1">sny</sgd-axis>
+			</sgd-qualis><sgd-cofix>-∅</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="commollary" modifies="ex-d2-a1">
+			<sgd-qualis type="casuant">
+				<sgd-axis id="ex-d2-a2">yuct</sgd-axis>
+			</sgd-qualis><sgd-cofix>:∅</sgd-cofix>
+		</sgd-officium>,
+		<sgd-officium type="concasuant" modifies="ex-d2-a2">
+			<sgd-officium type="cordical">
+				<sgd-qualis type="cordant">
+					<sgd-axis id="ex-d2-a3">fsy</sgd-axis>
+				</sgd-qualis><sgd-cofix>-∅</sgd-cofix><sgd-cofix>.språ</sgd-cofix><sgd-cofix>.na</sgd-cofix>
+			</sgd-officium><sgd-cofix>.då</sgd-cofix><sgd-cofix>-ruim</sgd-cofix><sgd-cofix class="backward-modification">.scy</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="commollary" modifies="ex-d2-a3">
+			<sgd-qualis type="casuant">
+				<sgd-axis id="ex-d2-a2">viart</sgd-axis>
+			</sgd-qualis><sgd-cofix>:∅</sgd-cofix>
+		</sgd-officium>.
 	</div>
 	<div class="flow-diagram-container" lang="qsf-Latn">
-		<span class="commollary officicle" data-modifies="ex-d4-a1">
-			<span>
-				<span class="casuant base">
-					<span class="axis">
-						<div class="quotation inner-flow-diagram-container">
-							<span class="concasuant officicle" data-modifies="ex-d3-a1">
-								<span>
-									<span class="modificant base">
-										<span class="axis">trasch</span>
-									</span><span>-rå</span>
-								</span><span class="suffix">;y</span><span class="suffix">;∅</span>
-							</span>
-							<span class="cofixed casuant base" data-defixing-through="ex-d3-c1">
-								<span class="axis" id="ex-d3-a1">ziavi</span><span>-y</span>
-							</span>
-							<span class="inter-cofix" id="ex-d3-c1">av</span>
-							<span class="concasuant officicle" data-modifies="ex-d3-a2">
-								<span>
-									<span class="modificant base">
-										<span class="axis">cvar</span>
-									</span><span>-rå</span>
-								</span><span class="suffix">;y</span><span class="suffix">;∅</span>
-							</span>
-							<span class="cofixed casuant base" data-defixing-through="ex-d3-c1">
-								<span class="axis" id="ex-d3-a2">cali</span><span>-y</span>
-							</span>
-						</div>
-					</span>
-				</span><span>:∅</span>
-			</span>
-		</span>
+		<sgd-officium type="commollary" modifies="ex-d4-a1">
+			<sgd-qualis type="casuant">
+				<sgd-axis>
+					<div class="quotation inner-flow-diagram-container">
+						<sgd-officium type="concasuant" modifies="ex-d3-a1">
+							<sgd-qualis type="modificant">
+								<sgd-axis>trasch</sgd-axis>
+							</sgd-qualis><sgd-cofix>-rå</sgd-cofix><sgd-cofix>;y</sgd-cofix><sgd-cofix>;∅</sgd-cofix>
+						</sgd-officium>
+						<sgd-qualis type="cofixed casuant" defixing-through="ex-d3-c1">
+							<sgd-axis id="ex-d3-a1">ziavi</sgd-axis><sgd-cofix>-y</sgd-cofix>
+						</sgd-qualis>
+						<span class="inter-cofix" id="ex-d3-c1">av</span>
+						<sgd-officium type="concasuant" modifies="ex-d3-a2">
+							<sgd-qualis type="modificant">
+								<sgd-axis>cvar</sgd-axis>
+							</sgd-qualis><sgd-cofix>-rå</sgd-cofix><sgd-cofix>;y</sgd-cofix><sgd-cofix>;∅</sgd-cofix>
+						</sgd-officium>
+						<sgd-qualis type="cofixed casuant" defixing-through="ex-d3-c1">
+							<sgd-axis id="ex-d3-a2">cali</sgd-axis><sgd-cofix>-y</sgd-cofix>
+						</sgd-qualis>
+					</div>
+				</sgd-axis>
+			</sgd-qualis><sgd-cofix>:∅</sgd-cofix>
+		</sgd-officium>
 	</div>
 	<div class="flow-diagram-container" lang="qsf-Latn">
-		<span class="cordical officicle">
-			<span>
-				<span class="cordant base">
-					<span class="axis" id="ex-d4-a1">fsy</span>
-				</span><span>-∅</span>
-			</span>
-		</span>
-		<span class="concasuant officicle" data-modifies="ex-d4-a4">
-			<span>
-				<span class="cordical officicle">
-					<span>
-						<span class="cordant base">
-							<span class="axis" id="ex-d4-a2">clyc</span>
-						</span><span>-∅</span>
-					</span><span class="suffix">.na</span>
-				</span><span>.då</span>
-			</span><span class="suffix">-∅</span>
-		</span>
-		<span class="defixing-start commollary officicle" data-modifies="ex-d4-a2" data-defixing-through="ex-d4-b1">
-			<span>
-				<span class="backward-modification">pa..</span>
-			</span>
-		</span>
-		<span class="concasuant officicle" data-modifies="ex-d4-a3">
-			<span>
-				<span class="commollary officicle">
-					<span>
-						<span class="casuant base">
-							<span class="axis">scoj</span>
-						</span><span>:am</span>
-					</span>
-				</span><span>.då</span>
-			</span>
-		</span>
-		<span class="defixing-end commollary officicle" id="ex-d4-b1">
-			<span>
-				<span class="commollary officicle">
-					<span>
-						<span class="casuant base">
-							<span class="axis" id="ex-d4-a3">cruid</span>
-						</span><span>:∅</span>
-					</span>
-				</span>
-			</span>
-		</span>
-		<span class="commollary officicle" data-modifies="ex-d4-a1">
-			<span>
-				<span class="casuant base">
-					<span class="axis" id="ex-d4-a4">padmynata</span>
-				</span><span>:∅</span>
-			</span>
-		</span>.
+		<sgd-officium type="cordical">
+			<sgd-qualis type="cordant">
+				<sgd-axis id="ex-d4-a1">fsy</sgd-axis>
+			</sgd-qualis><sgd-cofix>-∅</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="concasuant" modifies="ex-d4-a4">
+			<sgd-officium type="cordical">
+				<sgd-qualis type="cordant">
+					<sgd-axis id="ex-d4-a2">clyc</sgd-axis>
+				</sgd-qualis><sgd-cofix>-∅</sgd-cofix><sgd-cofix>.na</sgd-cofix>
+			</sgd-officium><sgd-cofix>.då</sgd-cofix><sgd-cofix>-∅</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="commollary" defixing="start" modifies="ex-d4-a2" defixing-through="ex-d4-b1">
+			<sgd-cofix class="backward-modification">pa..</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="concasuant" modifies="ex-d4-a3">
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis>scoj</sgd-axis>
+				</sgd-qualis><sgd-cofix>:am</sgd-cofix>
+			</sgd-officium><sgd-cofix>.då</sgd-cofix>
+		</sgd-officium>
+		<sgd-officium type="commollary" defixing="end" id="ex-d4-b1">
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis id="ex-d4-a3">cruid</sgd-axis>
+				</sgd-qualis><sgd-cofix>:∅</sgd-cofix>
+			</sgd-officium>
+		</sgd-officium>
+		<sgd-officium type="commollary" modifies="ex-d4-a1">
+			<sgd-qualis type="casuant">
+				<sgd-axis id="ex-d4-a4">padmynata</sgd-axis>
+			</sgd-qualis><sgd-cofix>:∅</sgd-cofix>
+		</sgd-officium>.
 	</div>
 	<svg style="position: absolute; width: 0; height: 0; inset: 0;">
 		<defs>
@@ -466,45 +384,13 @@
 		</defs>
 	</svg>
 	<script>
-		/**
-		 * @param {string} className
-		 */
-		function wrap(className) {
-			const innerClassName = className + "-inner";
-			document.querySelectorAll("." + className).forEach(e => {
-				const inner = document.createElement("span");
-				inner.classList.add(innerClassName);
-				while (e.childNodes.length > 0) {
-					inner.appendChild(e.firstChild);
-				}
-				e.appendChild(inner);
-			});
-		}
-		wrap("axis");
-		wrap("base");
-		wrap("backward-modification");
-		wrap("forward-modification");
-		/**
-		 * @param {string} className
-		 */
-		function wrapChildren(className) {
-			const wrapperClassName = className + "-child-wrapper";
-			document.querySelectorAll("." + className + " > *").forEach(e => {
-				const wrapper = document.createElement("span");
-				wrapper.classList.add(wrapperClassName);
-				e.classList.forEach(c => wrapper.classList.add(c + "-wrapper"));
-				e.replaceWith(wrapper);
-				wrapper.appendChild(e);
-			});
-		}
-		wrapChildren("officicle", "suffix");
-	</script>
-	<script>
 		function redrawAllLines() {
 			Modline.reset();
-			Modline.prepareDrawAllOfType("data-modifies", Modline.LineTypes.Modifying);
-			Modline.prepareDrawAllOfType("data-defixing-through", Modline.LineTypes.Defixing);
-			Modline.prepareDrawAllOfType("data-equicorp-with", Modline.LineTypes.Equicorp);
+
+			Modline.prepareDrawAllOfType("modifies", Modline.LineTypes.Modifying);
+			Modline.prepareDrawAllOfType("defixing-through", Modline.LineTypes.Defixing);
+			Modline.prepareDrawAllOfType("equicorp-with", Modline.LineTypes.Equicorp);
+
 			Modline.drawAll();
 		}
 		window.onload = redrawAllLines;

@@ -1,0 +1,4 @@
+:host {
+	position: relative;
+	background-color: var(--officium-color, var(--this-officium-color));
+}

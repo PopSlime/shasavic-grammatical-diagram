@@ -45,6 +45,10 @@ function vecNormalize(v) {
 function getAnchorElement(el) {
 	if (el.classList.contains("axis") || el.classList.contains("base"))
 		return el.firstElementChild;
+	if (el.nodeName == "SGD-AXIS")
+		return el.shadowRoot.getElementById("inner");
+	if (el.nodeName == "SGD-QUALIS")
+		return el.shadowRoot.getElementById("outer");
 	return el;
 }
 
@@ -87,16 +91,21 @@ function getAbsoluteRect(el) {
 }
 
 /**
- * @param {Element} node
+ * @param {Node} node
  */
 function getGroupNode(node) {
 	let result = node;
 	do {
-		const classList = node.classList;
-		if (classList.contains("officicle") || classList.contains("base"))
+		if (node.nodeName.startsWith("SGD-"))
 			result = node;
-		node = node.parentElement;
-	} while (node && !node.classList.contains("quotation"));
+		else if (node.classList) {
+			const classList = node.classList;
+			if (classList.contains("officicle") || classList.contains("base")) {
+				result = node;
+			}
+		}
+		node = node.parentNode || node.host;
+	} while (node && !(node.classList && node.classList.contains("quotation")));
 	return result;
 }
 

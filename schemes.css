@@ -6,8 +6,8 @@
 	--cordant-outline-color: #33A0EF;
 	--modificant-color: #A4DD7A;
 	--modificant-outline-color: #71C338;
-	--cordial-color: var(--cordant-color);
-	--cordial-outline-color: var(--cordant-outline-color);
+	--cordical-color: var(--cordant-color);
+	--cordical-outline-color: var(--cordant-outline-color);
 	--concasuant-color: var(--modificant-color);
 	--concasuant-outline-color: var(--modificant-outline-color);
 	--commollary-color: #F9C687;
@@ -32,8 +32,8 @@
 	--cordant-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--cordant-hue));
 	--modificant-color: oklch(var(--bg-luma) var(--bg-chroma) var(--modificant-hue));
 	--modificant-outline-color: oklch(var(--outline-luma) var(--outline-chroma) var(--modificant-hue));
-	--cordial-color: var(--cordant-color);
-	--cordial-outline-color: var(--cordant-outline-color);
+	--cordical-color: var(--cordant-color);
+	--cordical-outline-color: var(--cordant-outline-color);
 	--concasuant-color: var(--modificant-color);
 	--concasuant-outline-color: var(--modificant-outline-color);
 	--commollary-color: oklch(var(--bg-luma) var(--bg-chroma) var(--commollary-hue));
