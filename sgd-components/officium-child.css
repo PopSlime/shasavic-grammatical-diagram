@@ -20,6 +20,11 @@
 		background-color: var(--officium-color, var(--this-officium-color));
 	}
 	::slotted(*) {
+		--this-officium-color: initial;
+		--this-officium-outline-color: initial;
+		--this-officium-shape: initial;
+		--this-officium-defixing-start: 0;
+		--this-officium-defixing-end: 0;
 		--officium-child: 0;
 		--officium-color: initial;
 		--officium-outline-color: initial;
