@@ -4,6 +4,7 @@
 	--this-officium-shape: initial;
 	--this-officium-defixing-start: 0;
 	--this-officium-defixing-end: 0;
+	--this-officium-outlined: 0;
 }
 :host([type=cordical]) {
 	--this-officium: "cordical";
@@ -67,6 +68,17 @@
 	border-style: solid;
 	border-width: .15em;
 	background-color: var(--this-officium-color);
+}
+:host(.outlined) {
+	--this-officium-outlined: 1;
+}
+@container style(--officium-child: 1) and (not style(--this-officium-outlined: 1)) {
+	#outer {
+		border-style: none;
+	}
+	::slotted(*) {
+		border-style: none;
+	}
 }
 ::slotted(*) {
 	display: inline-flex;
