@@ -11,13 +11,13 @@
 		display: flex;
 		align-items: center;
 		margin: -.15em;
-		border-color: var(--officium-outline-color, var(--this-officium-outline-color));
-		border-shape: var(--officium-shape, var(--this-officium-shape));
+		border-color: var(--officium-outline-color);
+		border-shape: var(--officium-shape);
 		border-style: solid;
 		border-width: .25em;
 		padding-block: .20em;
 		padding-inline: .50em;
-		background-color: var(--officium-color, var(--this-officium-color));
+		background-color: var(--officium-color);
 	}
 	::slotted(*) {
 		--this-officium-color: initial;
