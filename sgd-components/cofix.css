@@ -1,4 +1,35 @@
 :host {
 	position: relative;
 	background-color: var(--officium-color, var(--this-officium-color));
+	--cofix-modifying-direction: "";
+}
+:host(.backward-modification) {
+	--cofix-modifying-direction: "backward";
+}
+:host(.forward-modification) {
+	--cofix-modifying-direction: "forward";
+}
+@container not style(--cofix-modifying-direction: "") {
+	#outer {
+		display: inline-block;
+		margin-block-start: .20em;
+	}
+	#outer::after {
+		content: "";
+		display: block;
+		border-style: solid;
+		border-width: .10em;
+	}
+}
+@container style(--cofix-modifying-direction: "backward") {
+	#outer::after {
+		border-color: var(--mark-color);
+		border-shape: polygon(.15em 100%, 100% 100%, .35em 100%, .35em calc(100% + .1em));
+	}
+}
+@container style(--cofix-modifying-direction: "forward") {
+	#outer::after {
+		border-color: var(--mark-reverse-color);
+		border-shape: polygon(calc(100% - .15em) 100%, 0 100%, calc(100% - .35em) 100%, calc(100% - .35em) calc(100% + .1em));
+	}
 }

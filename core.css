@@ -123,6 +123,10 @@ sgd-axis > sgd-qualis {
 	margin-block: .10em;
 }
 
+.hidden-morphosome {
+	text-decoration: double line-through var(--mark-color);
+}
+
 svg.modline {
 	overflow: visible;
 	z-index: 200;
