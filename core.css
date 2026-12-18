@@ -124,5 +124,17 @@ sgd-axis > sgd-qualis {
 }
 
 svg.modline {
+	overflow: visible;
 	z-index: 200;
+	pointer-events: none;
+	& path {
+		fill: none;
+		&:not(.aux-no-stroke) {
+			stroke: var(--outline-color);
+			stroke-width: .10em;
+		}
+	}
+}
+#marker-arrow, #marker-equicorp {
+	fill: var(--outline-color);
 }
