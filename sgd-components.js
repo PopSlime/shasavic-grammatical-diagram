@@ -73,3 +73,16 @@ class SgdQuotationElement extends HTMLElement {
 	}
 }
 customElements.define("sgd-quotation", SgdQuotationElement);
+
+import interCofixTemplateHTML from "./sgd-components/inter-cofix.html" with { type: "text" };
+import interCofixStylesheet from "./sgd-components/inter-cofix.css" with { type: "css" };
+const interCofixTemplate = importTemplate(interCofixTemplateHTML);
+class SgdInterCofixElement extends HTMLElement {
+	constructor() {
+		super();
+		const shadow = this.attachShadow({ mode: "open" });
+		shadow.appendChild(interCofixTemplate.content.cloneNode(true));
+		shadow.adoptedStyleSheets = [interCofixStylesheet];
+	}
+}
+customElements.define("sgd-inter-cofix", SgdInterCofixElement);
