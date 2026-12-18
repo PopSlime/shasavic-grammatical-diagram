@@ -60,3 +60,16 @@ class SgdCofixElement extends HTMLElement {
 	}
 }
 customElements.define("sgd-cofix", SgdCofixElement);
+
+import quotationTemplateHTML from "./sgd-components/quotation.html" with { type: "text" };
+import quotationStylesheet from "./sgd-components/quotation.css" with { type: "css" };
+const quotationTemplate = importTemplate(quotationTemplateHTML);
+class SgdQuotationElement extends HTMLElement {
+	constructor() {
+		super();
+		const shadow = this.attachShadow({ mode: "open" });
+		shadow.appendChild(quotationTemplate.content.cloneNode(true));
+		shadow.adoptedStyleSheets = [quotationStylesheet];
+	}
+}
+customElements.define("sgd-quotation", SgdQuotationElement);

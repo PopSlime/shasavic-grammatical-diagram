@@ -105,7 +105,7 @@ function getGroupNode(node) {
 			}
 		}
 		node = node.parentNode || node.host;
-	} while (node && !(node.classList && node.classList.contains("quotation")));
+	} while (node && !(node.classList && node.classList.contains("quotation")) && node.nodeName != "SGD-QUOTATION");
 	return result;
 }
 

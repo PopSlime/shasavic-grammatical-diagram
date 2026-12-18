@@ -1,0 +1,18 @@
+:host {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 3em;
+	column-gap: .5em;
+	margin-block: .25em;
+	border-color: var(--mark-color);
+	border-shape: var(--quotation-shape);
+	border-style: solid;
+	border-width: .15em;
+	padding: .25em;
+}
+:host {
+	&:has(> :not(:only-child)) {
+		padding-block: 1em;
+	}
+}
