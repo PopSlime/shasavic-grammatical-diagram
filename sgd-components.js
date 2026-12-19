@@ -86,3 +86,14 @@ class SgdInterCofixElement extends HTMLElement {
 	}
 }
 customElements.define("sgd-inter-cofix", SgdInterCofixElement);
+
+export const loadSgdComponentsPromise = Promise.all(
+	[
+		"sgd-officium",
+		"sgd-qualis",
+		"sgd-axis",
+		"sgd-cofix",
+		"sgd-quotation",
+		"sgd-inter-cofix",
+	].map(e => customElements.whenDefined(e))
+);

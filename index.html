@@ -23,8 +23,7 @@
 			margin: 4em 2em;
 		}
 	</style>
-	<script type="module" src="sgd-components.js"></script>
-	<script src="modline.js"></script>
+	<script type="module" src="sgd.js"></script>
 </head>
 <body class="scheme-default">
 	<h1>文法図実験</h1>
@@ -377,19 +376,6 @@
 			</marker>
 		</defs>
 	</svg>
-	<script>
-		function redrawAllLines() {
-			Modline.reset();
-
-			Modline.prepareDrawAllOfType("modifies", Modline.LineTypes.Modifying);
-			Modline.prepareDrawAllOfType("defixing-through", Modline.LineTypes.Defixing);
-			Modline.prepareDrawAllOfType("equicorp-with", Modline.LineTypes.Equicorp);
-
-			Modline.drawAll();
-		}
-		window.onload = redrawAllLines;
-		window.onresize = redrawAllLines;
-	</script>
 	<script>
 		let currentScheme = "scheme-default";
 		document.querySelectorAll("input[name=scheme]").forEach(e => {

@@ -1,6 +1,3 @@
-/** @typedef Modline */
-const Modline = (function () {
-
 /** @typedef {{ x: number, y: number, width: number, height: number }} BoundingBox */
 /** @type {BoundingBox} */
 const zeroBbox = { x: 0, y: 0, width: 0, height: 0 };
@@ -178,7 +175,7 @@ const requests = [];
  */
 const crossings = [];
 
-function reset() {
+export function reset() {
 	requests.length = 0;
 	crossings.length = 0;
 	const oldLines = document.getElementsByClassName("modline");
@@ -191,7 +188,7 @@ function reset() {
  * @param {string} dataAttrName
  * @param {LineType} lineType
  */
-function prepareDrawAllOfType(dataAttrName, lineType) {
+export function prepareDrawAllOfType(dataAttrName, lineType) {
 	const srcs = document.querySelectorAll("[" + dataAttrName + "]");
 	for (let i = 0; i < srcs.length; i++) {
 		const src = srcs[i];
@@ -204,7 +201,7 @@ function prepareDrawAllOfType(dataAttrName, lineType) {
 	}
 }
 
-function drawAll() {
+export function drawAll() {
 	// Collect nodes
 	/**
 	 * @typedef {{ node: Element, bbox: BoundingBox, center: Vec2, top: NodeSide, bottom: NodeSide, groupNode: Element }} NodeData
@@ -625,7 +622,7 @@ function opposite(flow) {
  * @typedef {{ func: DrawLineFunc, srcSides: Side[], dstSides: Side[] }} LineType
  * @enum {LineType}
  */
-const LineTypes = {
+export const LineTypes = {
 	Modifying: {
 		func: drawModifyingLine,
 		srcSides: [Side.Bottom, Side.Top],
@@ -642,11 +639,3 @@ const LineTypes = {
 		dstSides: [Side.Top, Side.Bottom],
 	},
 }
-
-return {
-	reset,
-	prepareDrawAllOfType,
-	drawAll,
-	LineTypes,
-};
-})();
