@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="utf-8" />
+	<title>文法図ライブラリ説明</title>
+	<meta name="color-scheme" content="dark" />
+	<meta name="viewport" content="width=device-width, height=device-height, user-scalable=yes" />
+	<link rel="stylesheet" href="core.css" />
+	<link rel="stylesheet" href="schemes.css" />
+	<style>
+		body {
+			margin: auto;
+			min-inline-size: 32em;
+			max-inline-size: 64em;
+		}
+		blockquote {
+			border: solid 1px;
+			border-radius: .5em;
+			padding: .5em;
+		}
+		blockquote > pre::after {
+			content: "";
+			display: block;
+			border-block-end: dashed 1px;
+		}
+		pre {
+			tab-size: 4;
+		}
+		table {
+			border-collapse: collapse;
+		}
+		th, td {
+			border: solid 1px;
+			padding-block: .25em;
+			padding-inline: .5em;
+		}
+		.short-diagram-container {
+			display: flex;
+			flex-wrap: nowrap;
+			align-items: center;
+			column-gap: .5em;
+			margin-block: 1em;
+		}
+		.long-diagram-container {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			row-gap: 3em;
+			column-gap: .5em;
+			margin-block: 4em;
+		}
+	</style>
+	<script type="module" src="sgd.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/styles/github-dark.min.css">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/highlight.min.js"></script>
+</head>
+<body>
+	<h1>文法図ライブラリ説明</h1>
+	<p>このページでは実験的なWeb機能を使って能符の境界線の形状を定義していますので、一部のブラウザーで動作しないかもしれません。</p>
+	<p>対応済のブラウザー：Chrome/Edge 147+、Opera 131+。未対応のブラウザー：Firefox、Safari。</p>
+	<hr />
+	<div>
+		配色：
+		<input type="radio" name="scheme" id="scheme-default" checked /><label for="scheme-default">Default（デフォルト）</label>
+		<input type="radio" name="scheme" id="scheme-shasavic" /><label for="scheme-shasavic">Shasavic（沙式）</label>
+		<input type="radio" name="scheme" id="scheme-high-contrast" /><label for="scheme-high-contrast">High Contrast（ハイコントラスト）</label>
+		<script>
+			let currentScheme = "scheme-default";
+			document.querySelectorAll("input[name=scheme]").forEach(e => {
+				e.onchange = () => {
+					document.body.classList.remove(currentScheme);
+					document.body.classList.add(currentScheme = e.id);
+				};
+			});
+		</script>
+	</div>
+	<hr />
+	<p>本ライブラリでは、カスタム HTML 要素を活用しています。すべての文法図要素名に接頭辞 <code>sgd-</code>（<span lang="en"><u>S</u>hasavic <u>G</u>rammatical <u>D</u>iagram</span>）が付いています。</p>
+	<h2>本辞・質符</h2>
+	<p><code>&lt;sgd-axis&gt;</code> 要素で本辞を表せます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-axis&gt;私&lt;/sgd-axis&gt;
+		</code></pre>
+		<sgd-axis>私</sgd-axis>
+	</blockquote>
+	<p><code>&lt;sgd-qualis&gt;</code> 要素で本辞を囲むと、質符を追加できます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-qualis type="casuant"&gt;
+	&lt;sgd-axis&gt;私&lt;/sgd-axis&gt;
+&lt;/sgd-qualis&gt;
+		</code></pre>
+		<sgd-qualis type="casuant">
+			<sgd-axis>私</sgd-axis>
+		</sgd-qualis>
+	</blockquote>
+	<p><code>&lt;sgd-qualis&gt;</code> 要素の <code>type</code> 属性で質符の種類を指定します。</p>
+	<table>
+		<tbody>
+			<tr>
+				<th><code>type</code> 属性の値</th>
+				<th>質符の種類</th>
+				<th>出力</th>
+			</tr>
+			<tr>
+				<td><code>casuant</code></td>
+				<td>格体</td>
+				<td><sgd-qualis type="casuant"><sgd-axis>〇〇</sgd-axis></sgd-qualis></td>
+			</tr>
+			<tr>
+				<td><code>cordant</code></td>
+				<td>実心</td>
+				<td><sgd-qualis type="cordant"><sgd-axis>〇〇</sgd-axis></sgd-qualis></td>
+			</tr>
+			<tr>
+				<td><code>modificant</code></td>
+				<td>飾定</td>
+				<td><sgd-qualis type="modificant"><sgd-axis>〇〇</sgd-axis></sgd-qualis></td>
+			</tr>
+		</tbody>
+	</table>
+	<h2>副辞</h2>
+	<p><code>&lt;sgd-cofix&gt;</code> 要素で副辞を表せます。<code>&lt;sgd-axis&gt;</code> と並んで配置した <code>&lt;sgd-cofix&gt;</code> は、非転質になります。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-qualis type="casuant"&gt;
+	&lt;sgd-axis&gt;私&lt;/sgd-axis&gt;
+	&lt;sgd-cofix&gt;-達&lt;/sgd-cofix&gt;
+&lt;/sgd-qualis&gt;
+		</code></pre>
+		<sgd-qualis type="casuant">
+			<sgd-axis>私</sgd-axis>
+			<sgd-cofix>-達</sgd-cofix>
+		</sgd-qualis>
+	</blockquote>
+	<p>転質する場合、複数の <code>&lt;sgd-qualis&gt;</code> と <code>&lt;sgd-axis&gt;</code> を入れ子で、<code>&lt;sgd-qualis&gt;</code> と <code>&lt;sgd-cofix&gt;</code> を並んで配置すると表現できます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-qualis type="modificant"&gt;
+	&lt;sgd-axis&gt;
+		&lt;sgd-qualis type="casuant"&gt;
+			&lt;sgd-axis&gt;個人&lt;/sgd-axis&gt;
+		&lt;/sgd-qualis&gt;
+		&lt;sgd-cofix&gt;-的&lt;/sgd-cofix&gt;
+	&lt;/sgd-axis&gt;
+&lt;/sgd-qualis&gt;
+		</code></pre>
+		<sgd-qualis type="modificant">
+			<sgd-axis>
+				<sgd-qualis type="casuant">
+					<sgd-axis>個人</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>-的</sgd-cofix>
+			</sgd-axis>
+		</sgd-qualis>
+	</blockquote>
+	<h2>能符</h2>
+	<p><code>&lt;sgd-officium&gt;</code> 要素で能符を表せます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="commollary"&gt;
+	&lt;sgd-qualis type="casuant"&gt;
+		&lt;sgd-axis&gt;私&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;:◎&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="commollary">
+			<sgd-qualis type="casuant">
+				<sgd-axis>私</sgd-axis>
+			</sgd-qualis>
+			<sgd-cofix>:◎</sgd-cofix>
+		</sgd-officium>
+	</blockquote>
+	<p><code>&lt;sgd-officium&gt;</code> 要素の <code>type</code> 属性で能符の種類を指定します。</p>
+	<table>
+		<tbody>
+			<tr>
+				<th><code>type</code> 属性の値</th>
+				<th>能符の種類</th>
+				<th>出力</th>
+			</tr>
+			<tr>
+				<td><code>cordical</code></td>
+				<td>心子</td>
+				<td><sgd-officium type="cordical"><sgd-qualis><sgd-axis>〇〇</sgd-axis></sgd-qualis><sgd-cofix>-〇</sgd-cofix></sgd-officium></td>
+			</tr>
+			<tr>
+				<td><code>concasuant</code></td>
+				<td>連格</td>
+				<td><sgd-officium type="concasuant"><sgd-qualis><sgd-axis>〇〇</sgd-axis></sgd-qualis><sgd-cofix>-〇</sgd-cofix></sgd-officium></td>
+			</tr>
+			<tr>
+				<td><code>commollary</code></td>
+				<td>連象</td>
+				<td><sgd-officium type="commollary"><sgd-qualis><sgd-axis>〇〇</sgd-axis></sgd-qualis><sgd-cofix>-〇</sgd-cofix></sgd-officium></td>
+			</tr>
+			<tr>
+				<td><code>consarcinal</code></td>
+				<td>連包</td>
+				<td><sgd-officium type="consarcinal"><sgd-qualis><sgd-axis>〇〇</sgd-axis></sgd-qualis><sgd-cofix>-〇</sgd-cofix></sgd-officium></td>
+			</tr>
+		</tbody>
+	</table>
+	<h3>単語化・非転能</h3>
+	<p><code>&lt;sgd-officium&gt;</code> 内でさらに追加した <code>&lt;sgd-cofix&gt;</code> は、非転能になります。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="cordical"&gt;
+	&lt;sgd-qualis type="cordant"&gt;
+		&lt;sgd-axis&gt;わかr&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;-u&lt;/sgd-cofix&gt;
+	&lt;sgd-cofix&gt;.よ&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="cordical">
+			<sgd-qualis type="cordant">
+				<sgd-axis>わかr</sgd-axis>
+			</sgd-qualis>
+			<sgd-cofix>-u</sgd-cofix>
+			<sgd-cofix>.よ</sgd-cofix>
+		</sgd-officium>
+	</blockquote>
+	<p>基体の直前あるいは直後の <code>&lt;sgd-cofix&gt;</code> が基体を単語化します。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="cordical"&gt;
+	&lt;sgd-qualis type="cordant"&gt;
+		&lt;sgd-axis&gt;B&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;-S1&lt;/sgd-cofix&gt;
+	&lt;sgd-cofix&gt;-S2&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+
+&lt;sgd-officium type="cordical"&gt;
+	&lt;sgd-cofix&gt;P2-&lt;/sgd-cofix&gt;
+	&lt;sgd-cofix&gt;P1-&lt;/sgd-cofix&gt;
+	&lt;sgd-qualis type="cordant"&gt;
+		&lt;sgd-axis&gt;B&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="cordical">
+			<sgd-qualis type="cordant">
+				<sgd-axis>B</sgd-axis>
+			</sgd-qualis>
+			<sgd-cofix>-S1</sgd-cofix>
+			<sgd-cofix>-S2</sgd-cofix>
+		</sgd-officium>
+
+		<sgd-officium type="cordical">
+			<sgd-cofix>P2-</sgd-cofix>
+			<sgd-cofix>P1-</sgd-cofix>
+			<sgd-qualis type="cordant">
+				<sgd-axis>B</sgd-axis>
+			</sgd-qualis>
+		</sgd-officium>
+	</blockquote>
+	<p>前後両方 <code>&lt;sgd-cofix&gt;</code> がある場合、直後の <code>&lt;sgd-cofix&gt;</code> が基体を単語化します。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="cordical"&gt;
+	&lt;sgd-cofix&gt;P-&lt;/sgd-cofix&gt;
+	&lt;sgd-qualis type="cordant"&gt;
+		&lt;sgd-axis&gt;B&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;-S&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="cordical">
+			<sgd-cofix>P-</sgd-cofix>
+			<sgd-qualis type="cordant">
+				<sgd-axis>B</sgd-axis>
+			</sgd-qualis>
+			<sgd-cofix>-S</sgd-cofix>
+		</sgd-officium>
+	</blockquote>
+	<p>ただし、直後の <code>&lt;sgd-cofix&gt;</code> に <code>ito</code>（<u>i</u>n<u>t</u>rans<u>o</u>fficiative =「非転能」）属性が付いた場合、逆に直前の <code>&lt;sgd-cofix&gt;</code> が基体を単語化します。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="cordical"&gt;
+	&lt;sgd-cofix&gt;P-&lt;/sgd-cofix&gt;
+	&lt;sgd-qualis type="cordant"&gt;
+		&lt;sgd-axis&gt;B&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix ito&gt;-S&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="cordical">
+			<sgd-cofix>P-</sgd-cofix>
+			<sgd-qualis type="cordant">
+				<sgd-axis>B</sgd-axis>
+			</sgd-qualis>
+			<sgd-cofix ito>-S</sgd-cofix>
+		</sgd-officium>
+	</blockquote>
+	<h3>境界線</h3>
+	<p>複数回転能・単語化した場合、内側の能符の白い境界線は非表示になります。<code>class="outlined"</code> 属性を追加すると表示します。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="concasuant"&gt;
+	&lt;sgd-officium type="commollary"&gt;
+		&lt;sgd-qualis type="casuant"&gt;
+			&lt;sgd-axis&gt;B&lt;/sgd-axis&gt;
+		&lt;/sgd-qualis&gt;
+		&lt;sgd-cofix&gt;-S1&lt;/sgd-cofix&gt;
+	&lt;/sgd-officium&gt;
+	&lt;sgd-cofix&gt;.S2&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+
+&lt;sgd-officium type="concasuant"&gt;
+	&lt;sgd-officium type="commollary" class="outlined"&gt;
+		&lt;sgd-qualis type="casuant"&gt;
+			&lt;sgd-axis&gt;B&lt;/sgd-axis&gt;
+		&lt;/sgd-qualis&gt;
+		&lt;sgd-cofix&gt;-S1&lt;/sgd-cofix&gt;
+	&lt;/sgd-officium&gt;
+	&lt;sgd-cofix&gt;.S2&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="concasuant">
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis>B</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>-S1</sgd-cofix>
+			</sgd-officium>
+			<sgd-cofix>.S2</sgd-cofix>
+		</sgd-officium>
+
+		<sgd-officium type="concasuant">
+			<sgd-officium type="commollary" class="outlined">
+				<sgd-qualis type="casuant">
+					<sgd-axis>B</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>-S1</sgd-cofix>
+			</sgd-officium>
+			<sgd-cofix>.S2</sgd-cofix>
+		</sgd-officium>
+	</blockquote>
+	<h2>修飾線</h2>
+	<p>被修飾語に <code>id</code> 属性を付けて、修飾語に同じ値の <code>modifies</code> 属性を付けると、修飾線を追加します。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="commollary" modifies="ex-a1"&gt;
+	&lt;sgd-qualis type="casuant"&gt;
+		&lt;sgd-axis&gt;私&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;:が&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+&lt;sgd-officium type="cordical"&gt;
+	&lt;sgd-qualis type="cordant"&gt;
+		&lt;sgd-axis id="ex-a1"&gt;泳g&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;-u&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<div class="short-diagram-container">
+			<sgd-officium type="commollary" modifies="ex-a1">
+				<sgd-qualis type="casuant">
+					<sgd-axis>私</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>:が</sgd-cofix>
+			</sgd-officium>
+			<sgd-officium type="cordical">
+				<sgd-qualis type="cordant">
+					<sgd-axis id="ex-a1">泳g</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>-u</sgd-cofix>
+			</sgd-officium>
+		</div>
+	</blockquote>
+	<h2>離辞</h2>
+	<p>基体と離辞の間に他の単語がある場合、基体と離辞を二つ要素に分け、前の要素に <code>defixing="start"</code> の属性を付けて、後の要素に <code>defixing="end"</code> を付ける。修飾線のように、<code>defixing-through</code> 属性を付けると線を追加します。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-qualis type="casuant" defixing="start" defixing-through="ex-b1"&gt;
+	&lt;sgd-cofix&gt;a--&lt;/sgd-cofix&gt;
+&lt;/sgd-qualis&gt;
+&lt;sgd-officium type="concasuant" modifies="ex-b2"&gt;
+	&lt;sgd-qualis type="modificant"&gt;
+		&lt;sgd-axis&gt;big&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;-◎&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+&lt;sgd-qualis type="casuant" defixing="end" id="ex-b1"&gt;
+	&lt;sgd-axis id="ex-b2"&gt;house&lt;/sgd-axis&gt;
+&lt;/sgd-qualis&gt;
+		</code></pre>
+		<div class="short-diagram-container" lang="en">
+			<sgd-qualis type="casuant" defixing="start" defixing-through="ex-b1">
+				<sgd-cofix>a--</sgd-cofix>
+			</sgd-qualis>
+			<sgd-officium type="concasuant" modifies="ex-b2">
+				<sgd-qualis type="modificant">
+					<sgd-axis>big</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>-◎</sgd-cofix>
+			</sgd-officium>
+			<sgd-qualis type="casuant" defixing="end" id="ex-b1">
+				<sgd-axis id="ex-b2">house</sgd-axis>
+			</sgd-qualis>
+		</div>
+	</blockquote>
+	<h2>副合辞</h2>
+	<p><code>&lt;sgd-inter-cofix&gt;</code> 要素で副合辞を表せます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-inter-cofix&gt;と&lt;/sgd-inter-cofix&gt;
+		</code></pre>
+		<sgd-inter-cofix>と</sgd-inter-cofix>
+	</blockquote>
+	<p>離辞のように、<code>defixing-through</code> 属性を付けると線を追加します。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-qualis type="casuant"&gt;
+	&lt;sgd-axis defixing-through="ex-c1"&gt;君&lt;/sgd-axis&gt;
+&lt;/sgd-qualis&gt;
+&lt;sgd-inter-cofix id="ex-b4-c1"&gt;と&lt;/sgd-inter-cofix&gt;
+&lt;sgd-officium type="commollary"&gt;
+	&lt;sgd-qualis type="casuant"&gt;
+		&lt;sgd-axis defixing-through="ex-c1"&gt;私&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;:が&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<div class="short-diagram-container">
+			<sgd-qualis type="casuant">
+				<sgd-axis defixing-through="ex-c1">君</sgd-axis>
+			</sgd-qualis>
+			<sgd-inter-cofix id="ex-c1">と</sgd-inter-cofix>
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis defixing-through="ex-c1">私</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>:が</sgd-cofix>
+			</sgd-officium>
+		</div>
+	</blockquote>
+	<h2>同体</h2>
+	<p><code>equicorp-with</code> 属性で同体を表せます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-qualis type="casuant"&gt;
+	&lt;sgd-axis equicorp-with="ex-c1"&gt;私&lt;/sgd-axis&gt;
+&lt;/sgd-qualis&gt;
+&lt;sgd-officium type="commollary"&gt;
+	&lt;sgd-qualis type="casuant"&gt;
+		&lt;sgd-axis id="ex-c1"&gt;田中&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;:が&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<div class="short-diagram-container">
+			<sgd-qualis type="casuant">
+				<sgd-axis equicorp-with="ex-d1">私</sgd-axis>
+			</sgd-qualis>
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis id="ex-d1">田中</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>:が</sgd-cofix>
+			</sgd-officium>
+		</div>
+	</blockquote>
+	<h2>引用格体</h2>
+	<p><code>&lt;sgd-quotation&gt;</code> 要素で引用格体を表せます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="commollary"&gt;
+	&lt;sgd-qualis type="casuant"&gt;
+		&lt;sgd-axis&gt;
+			&lt;sgd-quotation&gt;
+				&lt;sgd-officium type="cordical"&gt;
+					&lt;sgd-qualis type="cordant"&gt;
+						&lt;sgd-axis&gt;聞k&lt;/sgd-axis&gt;
+					&lt;/sgd-qualis&gt;
+					&lt;sgd-cofix&gt;-e&lt;/sgd-cofix&gt;
+				&lt;/sgd-officium&gt;
+			&lt;/sgd-quotation&gt;
+		&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix&gt;:と&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="commollary">
+			<sgd-qualis type="casuant">
+				<sgd-axis>
+					<sgd-quotation>
+						<sgd-officium type="cordical">
+							<sgd-qualis type="cordant">
+								<sgd-axis>聞k</sgd-axis>
+							</sgd-qualis>
+							<sgd-cofix>-e</sgd-cofix>
+						</sgd-officium>
+					</sgd-quotation>
+				</sgd-axis>
+			</sgd-qualis>
+			<sgd-cofix>:と</sgd-cofix>
+		</sgd-officium>
+	</blockquote>
+	<h2>順行・逆行修飾</h2>
+	<p><code>class="forward-modification"</code> 属性で順行修飾、<code>class="backward-modification"</code> 属性で逆行修飾を表せます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="commollary" lang="en"&gt;
+	&lt;sgd-qualis type="casuant"&gt;
+		&lt;sgd-cofix&gt;the--&lt;/sgd-cofix&gt;
+		&lt;sgd-axis&gt;door&lt;/sgd-axis&gt;
+		&lt;sgd-cofix&gt;-s&lt;/sgd-cofix&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix class="forward-modification"&gt;:◎&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+
+&lt;sgd-officium type="commollary" lang="en"&gt;
+	&lt;sgd-qualis type="modificant"&gt;
+		&lt;sgd-axis&gt;
+			&lt;sgd-qualis type="cordant"&gt;
+				&lt;sgd-axis&gt;close&lt;/sgd-axis&gt;
+			&lt;/sgd-qualis&gt;
+			&lt;sgd-cofix&gt;-ed&lt;/sgd-cofix&gt;
+		&lt;/sgd-axis&gt;
+	&lt;/sgd-qualis&gt;
+	&lt;sgd-cofix class="backward-modification"&gt;-◎&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="commollary" lang="en">
+			<sgd-qualis type="casuant">
+				<sgd-cofix>the--</sgd-cofix>
+				<sgd-axis>door</sgd-axis>
+				<sgd-cofix>-s</sgd-cofix>
+			</sgd-qualis>
+			<sgd-cofix class="forward-modification">:◎</sgd-cofix>
+		</sgd-officium>
+		
+		<sgd-officium type="commollary" lang="en">
+			<sgd-qualis type="modificant">
+				<sgd-axis>
+					<sgd-qualis type="cordant">
+						<sgd-axis>close</sgd-axis>
+					</sgd-qualis>
+					<sgd-cofix>-ed</sgd-cofix>
+				</sgd-axis>
+			</sgd-qualis>
+			<sgd-cofix class="backward-modification">-◎</sgd-cofix>
+		</sgd-officium>
+	</blockquote>
+	<h2>隠れ素体</h2>
+	<p><code>class="hidden-morphosome"</code> 属性で隠れ素体を表せます。</p>
+	<blockquote>
+		<pre><code class="language-html">
+&lt;sgd-officium type="concasuant"&gt;
+	&lt;sgd-officium type="commollary"&gt;
+		&lt;sgd-qualis type="casuant"&gt;
+			&lt;sgd-axis&gt;患者&lt;/sgd-axis&gt;
+		&lt;/sgd-qualis&gt;
+		&lt;sgd-cofix&gt;:&lt;span class="hidden-morphosome"&gt;を&lt;/span&gt;&lt;/sgd-cofix&gt;
+	&lt;/sgd-officium&gt;
+	&lt;sgd-cofix&gt;.の&lt;/sgd-cofix&gt;
+&lt;/sgd-officium&gt;
+		</code></pre>
+		<sgd-officium type="concasuant">
+			<sgd-officium type="commollary">
+				<sgd-qualis type="casuant">
+					<sgd-axis>患者</sgd-axis>
+				</sgd-qualis>
+				<sgd-cofix>:<span class="hidden-morphosome">を</span></sgd-cofix>
+			</sgd-officium>
+			<sgd-cofix>.の</sgd-cofix>
+		</sgd-officium>
+	</blockquote>
+
+	<svg style="position: absolute; width: 0; height: 0; inset: 0;">
+		<defs>
+			<marker id="marker-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+				<path d="M 0,0 Q 5,3 10,5 Q 5,7 0,10 Q 2,5 0,0 z" />
+			</marker>
+			<marker id="marker-equicorp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+				<rect x="3" width="1" height="10" />
+				<rect x="6" width="1" height="10" />
+			</marker>
+		</defs>
+	</svg>
+	<script>hljs.highlightAll();</script>
+</body>
+</html>
