@@ -185,20 +185,16 @@ export function reset() {
 }
 
 /**
- * @param {string} dataAttrName
+ * @param {src} Element
+ * @param {dst} Element
  * @param {LineType} lineType
  */
-export function prepareDrawAllOfType(dataAttrName, lineType) {
-	const srcs = document.querySelectorAll("[" + dataAttrName + "]");
-	for (let i = 0; i < srcs.length; i++) {
-		const src = srcs[i];
-		const dst = document.getElementById(src.getAttribute(dataAttrName));
-		requests.push({
-			src: getAnchorElement(src),
-			dst: getAnchorElement(dst),
-			lineType,
-		});
-	}
+export function prepareDraw(src, dst, lineType) {
+	requests.push({
+		src: getAnchorElement(src),
+		dst: getAnchorElement(dst),
+		lineType,
+	});
 }
 
 export function drawAll() {
